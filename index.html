@@ -1,0 +1,3768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ModelFlow — Production &amp; Export Control</title>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & MONOCHROME EXECUTIVE PALETTE
+       ===================================================================== */
+    :root {
+      --bg-canvas: #09090B;
+      --bg-surface: #111113;
+      --bg-elevated: #18181B;
+      --bg-hover: #202024;
+      --border-hairline: #27272A;
+      --border-strong: #3F3F46;
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent-blue: #3B82F6;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-red: #EF4444;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 74px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 24px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* Icons */
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+    .icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+    .icon-lg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* =====================================================================
+       2. BUTTONS, INPUTS & CONTROLS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(0.5px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: #E4E4E7;
+      border-color: #E4E4E7;
+    }
+
+    .btn-danger {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #F87171;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover {
+      background-color: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+    }
+
+    .btn-icon-sm {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control, .select-control {
+      height: 36px;
+    }
+
+    .textarea-control {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 2px rgba(250, 250, 250, 0.06);
+    }
+
+    .input-control::placeholder, .textarea-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       3. AUTH SPLASH & INVITE-ONLY LOGIN GATE
+       ===================================================================== */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-gate.hidden {
+      display: none !important;
+    }
+
+    .auth-splash {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .auth-spinner {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-hairline);
+      border-top-color: var(--text-primary);
+      animation: spinLoader 0.75s linear infinite;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: modalEnter 0.18s ease-out;
+    }
+
+    .auth-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .auth-error {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+      font-size: 12px;
+    }
+
+    .auth-error.visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       4. HEADER & NAVIGATION
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      display: none;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-left: 10px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .brand-subtitle {
+        display: inline-block;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      max-width: 190px;
+    }
+
+    @media (min-width: 960px) {
+      .user-chip {
+        display: inline-flex;
+      }
+    }
+
+    .user-chip-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sync-pill {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+    }
+
+    .sync-pill-text {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .sync-pill-text {
+        display: inline;
+      }
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-emerald { background-color: var(--accent-emerald); }
+    .dot-amber { background-color: var(--accent-amber); }
+    .dot-red { background-color: var(--accent-red); }
+
+    .notif-btn {
+      position: relative;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notif-badge.visible {
+      display: flex;
+    }
+
+    /* Desktop Sub-Nav */
+    .desktop-nav {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: block;
+      }
+    }
+
+    .desktop-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 42px;
+    }
+
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 100%;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-secondary);
+    }
+
+    .nav-tab.active {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--text-primary);
+    }
+
+    .tab-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 60px;
+      background-color: rgba(17, 17, 19, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    .mobile-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--text-primary);
+    }
+
+    .mobile-notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 26%;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      font-size: 9px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-notif-dot.visible {
+      display: flex;
+    }
+
+    /* =====================================================================
+       5. MAIN CONTENT & TAB VIEWS
+       ===================================================================== */
+    .main-content {
+      flex: 1;
+      padding-top: 20px;
+      padding-bottom: 24px;
+    }
+
+    .tab-view {
+      display: none;
+    }
+    .tab-view.active {
+      display: block;
+    }
+
+    /* KPI Strip (Used in Exports tab) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .kpi-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Toolbar & Filter Pills */
+    .toolbar-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .toolbar-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      padding-left: 34px;
+    }
+
+    .sort-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sort-select {
+      width: auto;
+      min-width: 175px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .custom-order-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .custom-order-banner.visible {
+      display: flex;
+    }
+
+    /* =====================================================================
+       6. MODEL CARDS GRID (4-COLUMN ON WIDE DESKTOP)
+       ===================================================================== */
+    .models-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .models-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .models-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .models-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .model-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .model-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .model-media {
+      position: relative;
+      height: 176px;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .model-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .model-card:hover .model-media img {
+      transform: scale(1.02);
+    }
+
+    .media-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background-color: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-primary);
+      max-width: 75%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pcs-pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .custom-move-bar {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background-color: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .model-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .model-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .model-ref {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .model-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Meta Grid: Pedido & Corte */
+    .meta-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .meta-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .meta-val {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Inline Assignment Selector */
+    .assign-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .assign-select {
+      height: 32px;
+      font-size: 12px;
+      padding: 4px 10px;
+      background-color: var(--bg-elevated);
+    }
+
+    /* Export Progress Bar */
+    .progress-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--text-primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.complete {
+      background-color: var(--accent-emerald);
+    }
+
+    /* Note Snippet on Card */
+    .note-box {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .note-box:hover {
+      border-color: var(--border-strong);
+    }
+
+    .note-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    /* =====================================================================
+       7. EXPORTS TAB & CALENDAR TAB
+       ===================================================================== */
+    .section-header-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .exports-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .export-row {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .export-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .export-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .export-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .export-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .export-row-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .tag-pill.urgent {
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #FBBF24;
+      background-color: rgba(245, 158, 11, 0.1);
+    }
+
+    .tag-pill.overdue {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #F87171;
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .tag-pill.done {
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34D399;
+      background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    /* Calendar */
+    .calendar-shell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .calendar-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .weekday-cell {
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .cal-day {
+      min-height: 78px;
+      padding: 6px;
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 0.12s ease;
+    }
+
+    @media (min-width: 768px) {
+      .cal-day {
+        min-height: 106px;
+        padding: 8px;
+      }
+    }
+
+    .cal-day:nth-child(7n) {
+      border-right: none;
+    }
+
+    .cal-day:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .cal-day.other-month {
+      background-color: var(--bg-canvas);
+      opacity: 0.45;
+    }
+
+    .cal-day.selected {
+      background-color: var(--bg-hover);
+      box-shadow: inset 0 0 0 1px var(--text-primary);
+    }
+
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+    }
+
+    .cal-day.today .cal-day-num {
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      font-weight: 700;
+    }
+
+    .cal-event-chip {
+      font-size: 10.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cal-event-chip.exported {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+    }
+
+    /* =====================================================================
+       8. MODALS, DRAWER & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+      animation: modalEnter 0.16s ease-out;
+    }
+
+    @keyframes modalEnter {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 13px 18px;
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 500px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* Slide-over Notification Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: rgba(0, 0, 0, 0.72);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notif-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notif-card.unread {
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    /* Rule Setup Banner */
+    .rule-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      background-color: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rule-banner.visible {
+      display: flex;
+    }
+
+    .code-block {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 44px 20px;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== AUTH SPLASH & LOGIN GATE ==================== -->
+  <div id="auth-gate" class="auth-gate">
+    <!-- Session Verification Splash -->
+    <div id="auth-splash" class="auth-splash">
+      <div class="brand-logo" style="width: 40px; height: 40px;">
+        <svg class="icon" viewBox="0 0 24 24">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <div class="auth-spinner"></div>
+      <div style="font-size: 13px; color: var(--text-secondary); font-weight: 500;">Verifying session...</div>
+    </div>
+
+    <!-- Invite-Only Login Card -->
+    <div id="auth-login-card" class="auth-card hidden">
+      <div class="auth-brand-row">
+        <div class="brand-logo" style="width: 38px; height: 38px;">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-primary);">
+            ModelFlow — Production &amp; Export Control
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+            Authorized personnel only
+          </div>
+        </div>
+      </div>
+
+      <div id="auth-error-box" class="auth-error"></div>
+
+      <form id="form-login" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+          <label for="login-email" class="form-label">Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            class="input-control"
+            autocomplete="email"
+            required
+            placeholder="name@company.com"
+          />
+        </div>
+
+        <div>
+          <label for="login-password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            class="input-control"
+            autocomplete="current-password"
+            required
+            placeholder="••••••••"
+          />
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width: 100%; height: 38px; margin-top: 2px;">
+          Sign In
+        </button>
+
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; color: var(--text-muted);">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Session stays signed in on this device</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-bar">
+        <!-- Brand -->
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <span class="brand-title">ModelFlow</span>
+          <span class="brand-subtitle">Production &amp; Export Control</span>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="header-actions">
+          <div id="user-email-chip" class="user-chip" title="Signed-in account">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="user-email-text" class="user-chip-text mono">user@company.com</span>
+          </div>
+
+          <button type="button" id="btn-sync-modal" class="btn sync-pill" title="Workspace &amp; Cloud Sync">
+            <span id="sync-dot" class="status-dot dot-amber"></span>
+            <span id="sync-label" class="sync-pill-text mono">Connecting...</span>
+          </button>
+
+          <button type="button" id="btn-open-notifs" class="btn btn-icon notif-btn" title="Operational Alerts">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="notif-badge" class="notif-badge tabular">0</span>
+          </button>
+
+          <button type="button" id="btn-header-new-model" class="btn btn-primary">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>New Model</span>
+          </button>
+
+          <button type="button" id="btn-sign-out" class="btn btn-icon" title="Sign Out">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation Tabs -->
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <div class="container">
+        <div class="desktop-nav-list">
+          <button type="button" class="nav-tab active" data-tab="models">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Models</span>
+            <span id="count-models" class="tab-count tabular">0</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-tab="exports">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span>Exports (Prévisions)</span>
+            <span id="count-exports" class="tab-count tabular">0</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-tab="calendar">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Export Calendar</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="container main-content">
+
+    <!-- Firestore Security Rule Warning Banner (Shown only if permission-denied) -->
+    <div id="rule-banner" class="rule-banner">
+      <div>
+        <div style="font-weight: 600; font-size: 13px; color: #FCA5A5;">Firestore Security Rule Required</div>
+        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
+          Publish the authenticated <code class="mono">workspaces/{workspaceId}</code> rule in Firebase Console to enable live cloud sync.
+        </div>
+      </div>
+      <button type="button" id="btn-banner-open-rule" class="btn btn-sm">View &amp; Copy Rule</button>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 1: MODELS (HOME SCREEN)
+         =================================================================== -->
+    <section id="view-models" class="tab-view active">
+      <!-- Toolbar: Search, Sort, Status Filter Pills -->
+      <div class="toolbar-panel">
+        <div class="toolbar-top">
+          <div class="search-wrap">
+            <svg class="icon icon-sm search-icon" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              class="input-control search-input"
+              placeholder="Search by reference, pedido, corte, chain, company, or note..."
+            />
+          </div>
+
+          <div class="sort-group">
+            <label for="sort-select" class="sort-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+              <span>Order:</span>
+            </label>
+            <select id="sort-select" class="select-control sort-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="pcs_desc">Pieces: High &rarr; Low</option>
+              <option value="pcs_asc">Pieces: Low &rarr; High</option>
+              <option value="reference">Reference A-Z</option>
+              <option value="pedido">Pedido A-Z</option>
+              <option value="corte">Corte A-Z</option>
+              <option value="custom">Custom Order</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" data-filter="all">All Models</button>
+          <button type="button" class="filter-pill" data-filter="in_house">In-House Chains</button>
+          <button type="button" class="filter-pill" data-filter="external">External Company</button>
+          <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+          <button type="button" class="filter-pill" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <!-- Custom Order Hint Banner -->
+      <div id="custom-order-hint" class="custom-order-banner">
+        <span>Custom Order active — use the left/right arrows on any model card to reorder your production queue.</span>
+      </div>
+
+      <!-- Models Card Grid -->
+      <div id="models-grid" class="models-grid"></div>
+
+      <!-- Empty State -->
+      <div id="models-empty" class="empty-state hidden">
+        <div style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">
+          No garment models found
+        </div>
+        <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
+          Adjust your active filters or add a new production model to begin tracking.
+        </div>
+        <button type="button" id="btn-empty-new-model" class="btn btn-primary">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add First Model</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: EXPORTS (PRÉVISIONS)
+         =================================================================== -->
+    <section id="view-exports" class="tab-view">
+      <!-- Export KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Planned Exports</div>
+            <div id="exp-kpi-planned" class="kpi-value tabular">0</div>
+            <div id="exp-kpi-planned-sub" class="kpi-sub">0 shipments scheduled</div>
+          </div>
+          <div class="kpi-icon-box">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Exported Pieces</div>
+            <div id="exp-kpi-done" class="kpi-value tabular">0</div>
+            <div id="exp-kpi-done-sub" class="kpi-sub">0 shipments completed</div>
+          </div>
+          <div class="kpi-icon-box" style="color: var(--accent-emerald);">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Due Today / Overdue</div>
+            <div id="exp-kpi-urgent" class="kpi-value tabular">0</div>
+            <div class="kpi-sub">Requires dispatch action</div>
+          </div>
+          <div class="kpi-icon-box" style="color: var(--accent-amber);">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Unscheduled Balance</div>
+            <div id="exp-kpi-unscheduled" class="kpi-value tabular">0</div>
+            <div class="kpi-sub">Remaining pcs without date</div>
+          </div>
+          <div class="kpi-icon-box">
+            <svg class="icon" viewBox="0 0 24 24">
+              <line x1="12" y1="20" x2="12" y2="10"></line>
+              <line x1="18" y1="20" x2="18" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="16"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exports Filter Bar -->
+      <div class="section-header-bar">
+        <div>
+          <h2 style="font-size: 15px; font-weight: 600;">Export Forecasts (Prévisions)</h2>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Plan export dates and piece quantities. Syncs automatically with model progress and calendar.</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <select id="export-model-filter" class="select-control" style="width: auto; min-width: 170px;">
+            <option value="all">All Models</option>
+          </select>
+
+          <select id="export-filter-select" class="select-control" style="width: auto; min-width: 165px;">
+            <option value="all">All Statuses</option>
+            <option value="planned">Planned Only</option>
+            <option value="exported">Exported Only</option>
+            <option value="urgent">Due Today / Overdue</option>
+          </select>
+
+          <button type="button" id="btn-new-export" class="btn btn-primary">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>New Export Forecast</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Exports List -->
+      <div id="exports-list" class="exports-list"></div>
+
+      <!-- Exports Empty -->
+      <div id="exports-empty" class="empty-state hidden">
+        <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">No export forecasts found</div>
+        <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
+          Schedule an export date and piece count to track upcoming shipments.
+        </div>
+        <button type="button" id="btn-empty-new-export" class="btn btn-primary">Schedule Export</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: EXPORT CALENDAR
+         =================================================================== -->
+    <section id="view-calendar" class="tab-view">
+      <div class="calendar-shell">
+        <div class="calendar-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" id="btn-cal-prev" class="btn btn-icon-sm" title="Previous Month">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <h2 id="cal-month-title" style="font-size: 15px; font-weight: 600; min-width: 150px; text-align: center;">Month Year</h2>
+            <button type="button" id="btn-cal-next" class="btn btn-icon-sm" title="Next Month">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="tag-pill"><span class="status-dot" style="background: var(--text-primary);"></span> Planned</span>
+            <span class="tag-pill done"><span class="status-dot dot-emerald"></span> Exported</span>
+            <button type="button" id="btn-cal-today" class="btn btn-sm">Today</button>
+          </div>
+        </div>
+
+        <div class="calendar-weekdays">
+          <div class="weekday-cell">Mon</div>
+          <div class="weekday-cell">Tue</div>
+          <div class="weekday-cell">Wed</div>
+          <div class="weekday-cell">Thu</div>
+          <div class="weekday-cell">Fri</div>
+          <div class="weekday-cell">Sat</div>
+          <div class="weekday-cell">Sun</div>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+
+      <!-- Selected Day Breakdown -->
+      <div id="cal-day-panel" class="toolbar-panel hidden" style="margin-top: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <div id="cal-day-title" style="font-size: 14px; font-weight: 600;">Selected Date</div>
+            <div id="cal-day-sub" style="font-size: 12px; color: var(--text-muted);">0 exports scheduled</div>
+          </div>
+          <button type="button" id="btn-cal-add-export" class="btn btn-primary btn-sm">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Export on This Date</span>
+          </button>
+        </div>
+        <div id="cal-day-list" class="exports-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn active" data-tab="models">
+      <svg class="icon" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Models</span>
+    </button>
+
+    <button type="button" class="mobile-nav-btn" data-tab="exports">
+      <svg class="icon" viewBox="0 0 24 24">
+        <rect x="1" y="3" width="15" height="13"></rect>
+        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+      </svg>
+      <span>Exports</span>
+    </button>
+
+    <button type="button" class="mobile-nav-btn" data-tab="calendar">
+      <svg class="icon" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <span>Calendar</span>
+    </button>
+
+    <button type="button" id="btn-mobile-notifs" class="mobile-nav-btn">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+      <span>Alerts</span>
+      <span id="mobile-notif-badge" class="mobile-notif-dot tabular">0</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: ADD / EDIT MODEL ==================== -->
+  <div id="modal-model" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-model-title" class="modal-title">New Garment Model</h3>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-model">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="form-model">
+        <div class="modal-body">
+          <input type="hidden" id="model-id" />
+
+          <!-- Photo Upload -->
+          <div>
+            <label class="form-label">Model Photograph</label>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <img id="model-img-preview" alt="Preview" style="width: 76px; height: 76px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-strong); background: var(--bg-canvas);" />
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label class="btn btn-sm" style="cursor: pointer;">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>Camera / Photo</span>
+                  <input type="file" id="model-img-input" accept="image/*" class="hidden" />
+                </label>
+                <span style="font-size: 11px; color: var(--text-muted);">
+                  Auto-compressed to max 800px JPEG for instant Firestore sync.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="model-ref" class="form-label">Reference *</label>
+              <input type="text" id="model-ref" class="input-control mono" required placeholder="e.g. REF-8420-BLZ" />
+            </div>
+            <div>
+              <label for="model-pcs" class="form-label">Total Pieces (pcs) *</label>
+              <input type="number" id="model-pcs" class="input-control tabular" min="1" required placeholder="e.g. 1400" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="model-pedido" class="form-label">Pedido *</label>
+              <input type="text" id="model-pedido" class="input-control mono" required placeholder="e.g. PED-2026-104" />
+            </div>
+            <div>
+              <label for="model-corte" class="form-label">Corte *</label>
+              <input type="text" id="model-corte" class="input-control mono" required placeholder="e.g. CORTE-41A" />
+            </div>
+          </div>
+
+          <div>
+            <label for="model-status" class="form-label">Production Assignment</label>
+            <select id="model-status" class="select-control">
+              <option value="in_house">Internal Chain (Chaîne)</option>
+              <option value="external">External Subcontractor Company</option>
+              <option value="pending">Pending Start</option>
+              <option value="completed">Production Completed</option>
+            </select>
+          </div>
+
+          <div id="model-chain-group">
+            <label for="model-chain" class="form-label">Production Line / Chaîne</label>
+            <input type="text" id="model-chain" class="input-control" list="chain-suggestions" placeholder="Chaîne 1" />
+            <datalist id="chain-suggestions">
+              <option value="Chaîne 1"></option>
+              <option value="Chaîne 2"></option>
+              <option value="Chaîne 3"></option>
+              <option value="Chaîne 4"></option>
+              <option value="Chaîne 5"></option>
+              <option value="Chaîne 6"></option>
+            </datalist>
+          </div>
+
+          <div id="model-company-group" class="hidden">
+            <label for="model-company" class="form-label">External Company Name</label>
+            <input type="text" id="model-company" class="input-control" placeholder="e.g. Confection Atlas SARL" />
+          </div>
+
+          <div>
+            <label for="model-note" class="form-label">Production Note</label>
+            <textarea id="model-note" class="textarea-control" placeholder="Fabric remarks, trim availability, quality checkpoints..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="modal-model">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Model</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: QUICK NOTE ==================== -->
+  <div id="modal-note" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Production Note</h3>
+          <div id="note-modal-sub" class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">REF</div>
+        </div>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-note">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="form-note">
+        <div class="modal-body">
+          <input type="hidden" id="note-model-id" />
+          <textarea id="note-textarea" class="textarea-control" style="min-height: 120px;" placeholder="Enter production notes, quality instructions, or line updates..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="modal-note">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: EXPORT FORECAST ==================== -->
+  <div id="modal-export" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 id="modal-export-title" class="modal-title">New Export Forecast</h3>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-export">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="form-export">
+        <div class="modal-body">
+          <input type="hidden" id="export-id" />
+
+          <div>
+            <label for="export-model-id" class="form-label">Select Model *</label>
+            <select id="export-model-id" class="select-control" required></select>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="export-date" class="form-label">Planned Export Date *</label>
+              <input type="date" id="export-date" class="input-control" required />
+            </div>
+            <div>
+              <label for="export-pcs" class="form-label">Pieces to Export *</label>
+              <input type="number" id="export-pcs" class="input-control tabular" min="1" required placeholder="e.g. 600" />
+            </div>
+          </div>
+
+          <div>
+            <label for="export-status" class="form-label">Shipment Status</label>
+            <select id="export-status" class="select-control">
+              <option value="planned">Planned (Prévision)</option>
+              <option value="exported">Exported / Dispatched</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="export-note" class="form-label">Logistics / Container Note</label>
+            <input type="text" id="export-note" class="input-control" placeholder="e.g. Truck 04 — Tangier Med Port" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="modal-export">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Forecast</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: IMAGE LIGHTBOX ==================== -->
+  <div id="modal-image" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="image-viewer-title" class="modal-title mono">Model Photo</h3>
+          <div id="image-viewer-sub" style="font-size: 12px; color: var(--text-muted);"></div>
+        </div>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-image">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 12px; align-items: center; background: var(--bg-canvas);">
+        <img id="image-viewer-img" alt="Full Model" style="max-width: 100%; max-height: 70vh; border-radius: 8px; object-fit: contain;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: WORKSPACE & FIREBASE SYNC ==================== -->
+  <div id="modal-sync" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Live Cloud Sync &amp; Workspace</h3>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-sync">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="sync-status-box" style="padding: 12px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); font-size: 12.5px; color: var(--text-secondary);">
+          Connected to Firebase project <strong class="mono" style="color: var(--text-primary);">modelflow-89aab</strong>.
+        </div>
+
+        <div>
+          <label for="workspace-id-input" class="form-label">Workspace ID (Use the same ID on PC &amp; Android)</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="workspace-id-input" class="input-control mono" minlength="6" placeholder="modelflow-main" />
+            <button type="button" id="btn-save-workspace" class="btn btn-primary">Connect</button>
+          </div>
+          <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+            Minimum 6 characters. Any device logged in with an authorized account and this Workspace ID syncs live.
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span class="form-label" style="margin: 0;">Permanent Authenticated Firestore Rule</span>
+            <button type="button" id="btn-copy-rule" class="btn btn-sm" style="height: 26px; font-size: 11px;">
+              Copy Rule
+            </button>
+          </div>
+          <pre id="security-rule-pre" class="code-block">rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /workspaces/{workspaceId}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; workspaceId.size() &gt;= 6;
+    }
+  }
+}</pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modal-sync">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: CONFIRMATION ==================== -->
+  <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 id="confirm-title" class="modal-title">Confirm Action</h3>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-confirm">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="font-size: 13px; color: var(--text-secondary);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modal-confirm">Cancel</button>
+        <button type="button" id="btn-confirm-proceed" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER NOTIFICATION DRAWER ==================== -->
+  <div id="drawer-notifs" class="drawer-backdrop" role="dialog" aria-modal="true">
+    <div class="drawer-panel">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Operational Alerts</h3>
+          <div style="font-size: 11.5px; color: var(--text-muted);">Export deadlines &amp; pending production</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button type="button" id="btn-mark-all-read" class="btn btn-sm">Mark all read</button>
+          <button type="button" id="btn-close-notifs" class="btn btn-icon-sm">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="notifs-list" class="modal-body" style="flex: 1;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC, FIREBASE AUTH & CLOUD FIRESTORE (v11.10.0)
+       ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import {
+      getAuth,
+      setPersistence,
+      browserLocalPersistence,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+    // 1. Permanent Firebase Config & Auth Initialization
+    const firebaseConfig = {
+      apiKey: "AIzaSyAqQHLAljkhKUDlEXkSrjFv0sl604yoPWA",
+      authDomain: "modelflow-89aab.firebaseapp.com",
+      projectId: "modelflow-89aab",
+      storageBucket: "modelflow-89aab.firebasestorage.app",
+      messagingSenderId: "156597428732",
+      appId: "1:156597428732:web:2b009da1991896ab175279"
+    };
+
+    const WORKSPACE_KEY = "modelflow_workspace_id";
+    const READ_NOTIFS_KEY = "modelflow_read_notifs_v2";
+
+    function resolveWorkspaceId() {
+      const stored = (localStorage.getItem(WORKSPACE_KEY) || "").trim();
+      if (stored.length >= 6) return stored;
+      localStorage.setItem(WORKSPACE_KEY, "modelflow-main");
+      return "modelflow-main";
+    }
+
+    let workspaceId = resolveWorkspaceId();
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let unsubModels = null;
+    let unsubExports = null;
+
+    setPersistence(auth, browserLocalPersistence).catch((err) => {
+      console.error("Persistence error:", err);
+    });
+
+    // 2. Application State
+    const state = {
+      user: null,
+      models: [],
+      exports: [],
+      readNotifs: JSON.parse(localStorage.getItem(READ_NOTIFS_KEY) || "[]"),
+      tab: "models",
+      search: "",
+      statusFilter: "all",
+      sortBy: "newest",
+      exportFilter: "all",
+      exportModelFilter: "all",
+      calendarDate: new Date(),
+      selectedDay: null,
+      tempImage: "",
+      confirmFn: null
+    };
+
+    // 3. Utility Helpers & Garment Placeholder Generator
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function isoDate(d = new Date()) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function addDaysISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return isoDate(d);
+    }
+
+    function fmtPrettyDate(isoStr) {
+      if (!isoStr) return "—";
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function uid(prefix = "id") {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      const text = document.getElementById("toast-message");
+      if (!el || !text) return;
+      text.textContent = msg;
+      el.classList.add("visible");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.remove("visible");
+      }, 2800);
+    }
+
+    function createGarmentPlaceholder(ref = "MODEL", type = "jacket") {
+      const canvas = document.createElement("canvas");
+      canvas.width = 480;
+      canvas.height = 300;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#141417";
+      ctx.fillRect(0, 0, 480, 300);
+
+      ctx.strokeStyle = "#1F1F23";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 480; x += 24) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 300);
+        ctx.stroke();
+      }
+      for (let y = 0; y < 300; y += 24) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(480, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "#52525B";
+      ctx.fillStyle = "#1C1C21";
+      ctx.lineWidth = 2;
+
+      if (type === "trousers") {
+        ctx.beginPath();
+        ctx.moveTo(195, 65);
+        ctx.lineTo(285, 65);
+        ctx.lineTo(298, 225);
+        ctx.lineTo(255, 225);
+        ctx.lineTo(240, 130);
+        ctx.lineTo(225, 225);
+        ctx.lineTo(182, 225);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (type === "shirt") {
+        ctx.beginPath();
+        ctx.moveTo(205, 65);
+        ctx.lineTo(275, 65);
+        ctx.lineTo(325, 105);
+        ctx.lineTo(302, 138);
+        ctx.lineTo(278, 118);
+        ctx.lineTo(278, 225);
+        ctx.lineTo(202, 225);
+        ctx.lineTo(202, 118);
+        ctx.lineTo(178, 138);
+        ctx.lineTo(155, 105);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(200, 62);
+        ctx.lineTo(280, 62);
+        ctx.lineTo(332, 104);
+        ctx.lineTo(316, 195);
+        ctx.lineTo(286, 190);
+        ctx.lineTo(286, 228);
+        ctx.lineTo(194, 228);
+        ctx.lineTo(194, 190);
+        ctx.lineTo(164, 195);
+        ctx.lineTo(148, 104);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#71717A";
+      ctx.font = "600 12px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(ref.toUpperCase(), 240, 266);
+
+      return canvas.toDataURL("image/jpeg", 0.82);
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const MAX_W = 800;
+            let w = img.width;
+            let h = img.height;
+            if (w > MAX_W) {
+              h = Math.round((h * MAX_W) / w);
+              w = MAX_W;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 4. Authentication State & Handlers
+    function stopFirestoreListeners() {
+      if (typeof unsubModels === "function") {
+        unsubModels();
+        unsubModels = null;
+      }
+      if (typeof unsubExports === "function") {
+        unsubExports();
+        unsubExports = null;
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      const gate = document.getElementById("auth-gate");
+      const splash = document.getElementById("auth-splash");
+      const loginCard = document.getElementById("auth-login-card");
+      const emailText = document.getElementById("user-email-text");
+
+      state.user = user || null;
+
+      if (user) {
+        if (emailText) emailText.textContent = user.email || "Authorized User";
+        if (gate) gate.classList.add("hidden");
+        if (splash) splash.classList.add("hidden");
+        if (loginCard) loginCard.classList.add("hidden");
+        initFirestoreSync();
+      } else {
+        stopFirestoreListeners();
+        state.models = [];
+        state.exports = [];
+        renderAll();
+        if (splash) splash.classList.add("hidden");
+        if (loginCard) loginCard.classList.remove("hidden");
+        if (gate) gate.classList.remove("hidden");
+      }
+    });
+
+    // 5. Cloud Firestore Helpers & One-Time Starter Seeding
+    function modelsCol() {
+      return collection(db, "workspaces", workspaceId, "models");
+    }
+
+    function exportsCol() {
+      return collection(db, "workspaces", workspaceId, "exports");
+    }
+
+    function metaDoc() {
+      return doc(db, "workspaces", workspaceId, "meta", "config");
+    }
+
+    async function seedStarterDataIfNew() {
+      const cfgSnap = await getDoc(metaDoc());
+      if (cfgSnap.exists() && cfgSnap.data()?.initialized) {
+        return;
+      }
+
+      const now = Date.now();
+      const starterModels = [
+        {
+          id: "mdl_starter_1",
+          reference: "REF-8410-BLZ",
+          pedido: "PED-2026-104",
+          corte: "CORTE-11A",
+          pcs: 1400,
+          status: "in_house",
+          chain: "Chaîne 1",
+          company: "",
+          note: "Collar interfacing approved. Final pressing running on Line 1.",
+          image: createGarmentPlaceholder("REF-8410-BLZ", "jacket"),
+          customOrder: 0,
+          createdAt: now
+        },
+        {
+          id: "mdl_starter_2",
+          reference: "REF-7295-TRS",
+          pedido: "PED-2026-098",
+          corte: "CORTE-08B",
+          pcs: 2200,
+          status: "in_house",
+          chain: "Chaîne 3",
+          company: "",
+          note: "First partial lot of 600 pcs dispatched; second lot ready for inspection.",
+          image: createGarmentPlaceholder("REF-7295-TRS", "trousers"),
+          customOrder: 1,
+          createdAt: now - 3600000
+        },
+        {
+          id: "mdl_starter_3",
+          reference: "REF-9104-DNM",
+          pedido: "PED-2026-112",
+          corte: "CORTE-19C",
+          pcs: 1850,
+          status: "external",
+          chain: "",
+          company: "Confection Atlas SARL",
+          note: "Subcontracted sewing & enzymatic wash. QC audit scheduled Thursday.",
+          image: createGarmentPlaceholder("REF-9104-DNM", "jacket"),
+          customOrder: 2,
+          createdAt: now - 7200000
+        },
+        {
+          id: "mdl_starter_4",
+          reference: "REF-6632-POP",
+          pedido: "PED-2026-119",
+          corte: "CORTE-22A",
+          pcs: 950,
+          status: "pending",
+          chain: "",
+          company: "",
+          note: "Cut bundles staged in warehouse; awaiting mother-of-pearl buttons.",
+          image: createGarmentPlaceholder("REF-6632-POP", "shirt"),
+          customOrder: 3,
+          createdAt: now - 10800000
+        }
+      ];
+
+      const starterExports = [
+        {
+          id: "exp_starter_1",
+          modelId: "mdl_starter_1",
+          date: addDaysISO(2),
+          pcs: 700,
+          status: "planned",
+          note: "Partial Dispatch — Central Warehouse"
+        },
+        {
+          id: "exp_starter_2",
+          modelId: "mdl_starter_1",
+          date: addDaysISO(6),
+          pcs: 700,
+          status: "planned",
+          note: "Balance Lot"
+        },
+        {
+          id: "exp_starter_3",
+          modelId: "mdl_starter_2",
+          date: addDaysISO(-2),
+          pcs: 600,
+          status: "exported",
+          note: "Dispatched & customs cleared"
+        },
+        {
+          id: "exp_starter_4",
+          modelId: "mdl_starter_2",
+          date: addDaysISO(0),
+          pcs: 1000,
+          status: "planned",
+          note: "Truck #04 — Tangier Med to Barcelona"
+        }
+      ];
+
+      const batch = writeBatch(db);
+      starterModels.forEach((m) => {
+        const { id, ...payload } = m;
+        batch.set(doc(db, "workspaces", workspaceId, "models", id), payload);
+      });
+      starterExports.forEach((ex) => {
+        const { id, ...payload } = ex;
+        batch.set(doc(db, "workspaces", workspaceId, "exports", id), payload);
+      });
+      batch.set(metaDoc(), { initialized: true, createdAt: now });
+      await batch.commit();
+    }
+
+    function setSyncUI(mode, label, details = "") {
+      const dot = document.getElementById("sync-dot");
+      const text = document.getElementById("sync-label");
+      const box = document.getElementById("sync-status-box");
+      if (dot) {
+        dot.className = "status-dot " + (mode === "live" ? "dot-emerald" : mode === "error" ? "dot-red" : "dot-amber");
+      }
+      if (text) text.textContent = label;
+      if (box && details) box.textContent = details;
+    }
+
+    async function initFirestoreSync() {
+      if (!state.user) return;
+      stopFirestoreListeners();
+      setSyncUI("connecting", "Connecting...");
+      const banner = document.getElementById("rule-banner");
+
+      try {
+        await seedStarterDataIfNew();
+        if (banner) banner.classList.remove("visible");
+      } catch (err) {
+        if (err && err.code === "permission-denied") {
+          if (banner) banner.classList.add("visible");
+          setSyncUI(
+            "error",
+            "Rule Required",
+            "Firestore denied access because the security rule needs to allow authenticated users. Publish the workspaces/{workspaceId} rule in Firebase Console."
+          );
+        }
+      }
+
+      unsubModels = onSnapshot(
+        modelsCol(),
+        (snap) => {
+          state.models = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (banner) banner.classList.remove("visible");
+          setSyncUI(
+            "live",
+            `Live Sync • ${workspaceId}`,
+            `Connected to Firebase project "modelflow-89aab" on workspace "${workspaceId}". All edits sync in real time across PC and Android.`
+          );
+          renderAll();
+        },
+        (err) => {
+          if (err && err.code === "permission-denied") {
+            if (banner) banner.classList.add("visible");
+            setSyncUI(
+              "error",
+              "Rule Required",
+              "Firestore permission denied. Publish the workspaces/{workspaceId} security rule in Firebase Console."
+            );
+          } else {
+            setSyncUI("error", "Sync Error", err.message);
+          }
+          renderAll();
+        }
+      );
+
+      unsubExports = onSnapshot(
+        exportsCol(),
+        (snap) => {
+          state.exports = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderAll();
+        },
+        (err) => {
+          console.error("Exports snapshot error:", err);
+        }
+      );
+    }
+
+    // 6. Derived Data & Notification Engine
+    function getModelExportStats(modelId) {
+      const list = state.exports.filter((e) => e.modelId === modelId);
+      const exported = list.filter((e) => e.status === "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const planned = list.filter((e) => e.status !== "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
+      return { exported, planned, totalScheduled: exported + planned };
+    }
+
+    function getFilteredModels() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.models.filter((m) => {
+        if (state.statusFilter !== "all" && m.status !== state.statusFilter) return false;
+        if (!q) return true;
+        return (
+          (m.reference || "").toLowerCase().includes(q) ||
+          (m.pedido || "").toLowerCase().includes(q) ||
+          (m.corte || "").toLowerCase().includes(q) ||
+          (m.chain || "").toLowerCase().includes(q) ||
+          (m.company || "").toLowerCase().includes(q) ||
+          (m.note || "").toLowerCase().includes(q)
+        );
+      });
+
+      return filtered.sort((a, b) => {
+        switch (state.sortBy) {
+          case "oldest":
+            return (a.createdAt || 0) - (b.createdAt || 0);
+          case "pcs_desc":
+            return Number(b.pcs || 0) - Number(a.pcs || 0);
+          case "pcs_asc":
+            return Number(a.pcs || 0) - Number(b.pcs || 0);
+          case "reference":
+            return (a.reference || "").localeCompare(b.reference || "");
+          case "pedido":
+            return (a.pedido || "").localeCompare(b.pedido || "");
+          case "corte":
+            return (a.corte || "").localeCompare(b.corte || "");
+          case "custom":
+            return (a.customOrder ?? 9999) - (b.customOrder ?? 9999);
+          case "newest":
+          default:
+            return (b.createdAt || 0) - (a.createdAt || 0);
+        }
+      });
+    }
+
+    function buildAlerts() {
+      const today = isoDate();
+      const tomorrow = addDaysISO(1);
+      const alerts = [];
+
+      state.exports.forEach((ex) => {
+        if (ex.status === "exported") return;
+        const model = state.models.find((m) => m.id === ex.modelId);
+        const ref = model ? model.reference : "Unknown Model";
+
+        if (ex.date < today) {
+          alerts.push({
+            id: `overdue_${ex.id}_${ex.date}`,
+            level: "OVERDUE",
+            title: `${ref} — Export Overdue`,
+            desc: `${fmtNum(ex.pcs)} pcs were scheduled for ${fmtPrettyDate(ex.date)}.`,
+            tab: "exports"
+          });
+        } else if (ex.date === today) {
+          alerts.push({
+            id: `today_${ex.id}_${ex.date}`,
+            level: "TODAY",
+            title: `${ref} — Export Scheduled Today`,
+            desc: `${fmtNum(ex.pcs)} pcs ready for dispatch${ex.note ? ` (${ex.note})` : ""}.`,
+            tab: "exports"
+          });
+        } else if (ex.date === tomorrow) {
+          alerts.push({
+            id: `tomorrow_${ex.id}_${ex.date}`,
+            level: "TOMORROW",
+            title: `${ref} — Export Tomorrow`,
+            desc: `${fmtNum(ex.pcs)} pcs scheduled for ${fmtPrettyDate(ex.date)}.`,
+            tab: "exports"
+          });
+        }
+      });
+
+      state.models.forEach((m) => {
+        if (m.status === "pending") {
+          alerts.push({
+            id: `pending_${m.id}`,
+            level: "PENDING",
+            title: `${m.reference} — Awaiting Line Assignment`,
+            desc: `${fmtNum(m.pcs)} pcs (Pedido ${m.pedido}) currently marked Pending.`,
+            tab: "models"
+          });
+        }
+      });
+
+      return alerts;
+    }
+
+    function markAlertRead(id) {
+      if (!state.readNotifs.includes(id)) {
+        state.readNotifs.push(id);
+        localStorage.setItem(READ_NOTIFS_KEY, JSON.stringify(state.readNotifs));
+        renderNotifications();
+      }
+    }
+
+    function markAllAlertsRead() {
+      const alerts = buildAlerts();
+      alerts.forEach((a) => {
+        if (!state.readNotifs.includes(a.id)) state.readNotifs.push(a.id);
+      });
+      localStorage.setItem(READ_NOTIFS_KEY, JSON.stringify(state.readNotifs));
+      renderNotifications();
+      showToast("All alerts marked as read");
+    }
+
+    // 7. Render Functions
+    function renderAll() {
+      renderModels();
+      renderExports();
+      renderCalendar();
+      renderNotifications();
+    }
+
+    function getStatusDisplay(m) {
+      if (m.status === "in_house") {
+        return { dot: "dot-emerald", label: m.chain || "Chaîne 1" };
+      }
+      if (m.status === "external") {
+        return { dot: "dot-amber", label: m.company || "External Company" };
+      }
+      if (m.status === "completed") {
+        return { dot: "dot-emerald", label: "Completed" };
+      }
+      return { dot: "dot-red", label: "Pending" };
+    }
+
+    function buildInlineAssignOptions(m) {
+      const presets = ["Chaîne 1", "Chaîne 2", "Chaîne 3", "Chaîne 4", "Chaîne 5", "Chaîne 6"];
+      const currentVal =
+        m.status === "in_house"
+          ? `chain:${m.chain || "Chaîne 1"}`
+          : m.status === "external"
+          ? `ext:${m.company || "External Company"}`
+          : m.status === "completed"
+          ? "status:completed"
+          : "status:pending";
+
+      let html = `<optgroup label="Internal Production Lines">`;
+      if (m.status === "in_house" && m.chain && !presets.includes(m.chain)) {
+        html += `<option value="chain:${esc(m.chain)}" selected>${esc(m.chain)}</option>`;
+      }
+      presets.forEach((ch) => {
+        const val = `chain:${ch}`;
+        html += `<option value="${esc(val)}" ${currentVal === val ? "selected" : ""}>${esc(ch)}</option>`;
+      });
+      html += `</optgroup>`;
+
+      html += `<optgroup label="Subcontractor / Status">`;
+      if (m.status === "external" && m.company) {
+        const extVal = `ext:${m.company}`;
+        html += `<option value="${esc(extVal)}" selected>External: ${esc(m.company)}</option>`;
+      }
+      html += `<option value="ext_prompt">External Company...</option>`;
+      html += `<option value="status:pending" ${currentVal === "status:pending" ? "selected" : ""}>Pending Start</option>`;
+      html += `<option value="status:completed" ${currentVal === "status:completed" ? "selected" : ""}>Production Completed</option>`;
+      html += `</optgroup>`;
+      return html;
+    }
+
+    function renderModels() {
+      const grid = document.getElementById("models-grid");
+      const empty = document.getElementById("models-empty");
+      const hint = document.getElementById("custom-order-hint");
+      const countEl = document.getElementById("count-models");
+
+      if (hint) hint.classList.toggle("visible", state.sortBy === "custom");
+      if (countEl) countEl.textContent = state.models.length;
+      if (!grid) return;
+
+      const models = getFilteredModels();
+
+      if (models.length === 0) {
+        grid.innerHTML = "";
+        if (empty) empty.classList.remove("hidden");
+        return;
+      }
+
+      if (empty) empty.classList.add("hidden");
+      const isCustom = state.sortBy === "custom";
+
+      grid.innerHTML = models
+        .map((m, idx) => {
+          const st = getStatusDisplay(m);
+          const exp = getModelExportStats(m.id);
+          const pct = m.pcs > 0 ? Math.min(100, Math.round((exp.exported / m.pcs) * 100)) : 0;
+          const imgSrc = m.image || createGarmentPlaceholder(m.reference, "jacket");
+
+          return `
+            <article class="model-card" data-model-id="${esc(m.id)}">
+              <div class="model-media" data-action="view-image" data-id="${esc(m.id)}">
+                <img src="${esc(imgSrc)}" alt="${esc(m.reference)}" loading="lazy" />
+                <div class="media-overlay-top">
+                  <span class="status-badge">
+                    <span class="status-dot ${st.dot}"></span>
+                    <span>${esc(st.label)}</span>
+                  </span>
+                  <span class="pcs-pill mono tabular">${fmtNum(m.pcs)} pcs</span>
+                </div>
+                ${
+                  isCustom
+                    ? `
+                  <div class="custom-move-bar" onclick="event.stopPropagation()">
+                    <button type="button" class="btn btn-icon-sm" data-action="move-prev" data-id="${esc(m.id)}" ${idx === 0 ? "disabled" : ""} title="Move Earlier">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button type="button" class="btn btn-icon-sm" data-action="move-next" data-id="${esc(m.id)}" ${idx === models.length - 1 ? "disabled" : ""} title="Move Later">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                  </div>
+                `
+                    : ""
+                }
+              </div>
+
+              <div class="model-body">
+                <div class="model-header-row">
+                  <div style="min-width: 0;">
+                    <div class="model-ref mono">${esc(m.reference)}</div>
+                    <div class="model-date">Added ${fmtPrettyDate(isoDate(new Date(m.createdAt || Date.now())))}</div>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-icon-sm" data-action="quick-export" data-id="${esc(m.id)}" title="Schedule Export">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <rect x="1" y="3" width="15" height="13"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                      </svg>
+                    </button>
+                    <button type="button" class="btn btn-icon-sm" data-action="edit-model" data-id="${esc(m.id)}" title="Edit Model">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="btn btn-icon-sm" data-action="delete-model" data-id="${esc(m.id)}" title="Delete Model">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="meta-pair">
+                  <div class="meta-box">
+                    <div class="meta-label">Pedido</div>
+                    <div class="meta-val mono">${esc(m.pedido || "—")}</div>
+                  </div>
+                  <div class="meta-box">
+                    <div class="meta-label">Corte</div>
+                    <div class="meta-val mono">${esc(m.corte || "—")}</div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="assign-label">Production Assignment / Chain</label>
+                  <select class="select-control assign-select" data-action="inline-assign" data-id="${esc(m.id)}">
+                    ${buildInlineAssignOptions(m)}
+                  </select>
+                </div>
+
+                <div class="progress-block">
+                  <div class="progress-top">
+                    <span>Exported: <strong class="tabular" style="color: var(--text-primary);">${fmtNum(exp.exported)}</strong> / ${fmtNum(m.pcs)}</span>
+                    <span class="mono tabular">${pct}%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill ${pct >= 100 ? "complete" : ""}" style="width: ${pct}%;"></div>
+                  </div>
+                </div>
+
+                <div class="note-box" data-action="edit-note" data-id="${esc(m.id)}" title="Click to add or edit note">
+                  <svg class="icon icon-sm" style="margin-top: 2px; color: var(--text-muted);" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  <span class="note-text" style="${m.note ? "" : "color: var(--text-muted); font-style: italic;"}">
+                    ${m.note ? esc(m.note) : "Add production note..."}
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderExports() {
+      const countEl = document.getElementById("count-exports");
+      if (countEl) countEl.textContent = state.exports.length;
+
+      const modelSelect = document.getElementById("export-model-filter");
+      if (modelSelect) {
+        const prevVal = state.exportModelFilter;
+        modelSelect.innerHTML =
+          `<option value="all">All Models</option>` +
+          state.models
+            .map((m) => `<option value="${esc(m.id)}" ${prevVal === m.id ? "selected" : ""}>${esc(m.reference)}</option>`)
+            .join("");
+      }
+
+      const plannedItems = state.exports.filter((e) => e.status !== "exported");
+      const doneItems = state.exports.filter((e) => e.status === "exported");
+      const today = isoDate();
+      const urgentItems = plannedItems.filter((e) => e.date <= today);
+
+      const plannedPcs = plannedItems.reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const donePcs = doneItems.reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const totalModelPcs = state.models.reduce((s, m) => s + Number(m.pcs || 0), 0);
+      const unscheduled = Math.max(0, totalModelPcs - (plannedPcs + donePcs));
+
+      const kpiPlanned = document.getElementById("exp-kpi-planned");
+      const kpiPlannedSub = document.getElementById("exp-kpi-planned-sub");
+      const kpiDone = document.getElementById("exp-kpi-done");
+      const kpiDoneSub = document.getElementById("exp-kpi-done-sub");
+      const kpiUrgent = document.getElementById("exp-kpi-urgent");
+      const kpiUnsched = document.getElementById("exp-kpi-unscheduled");
+
+      if (kpiPlanned) kpiPlanned.textContent = fmtNum(plannedPcs);
+      if (kpiPlannedSub) kpiPlannedSub.textContent = `${plannedItems.length} shipments scheduled`;
+      if (kpiDone) kpiDone.textContent = fmtNum(donePcs);
+      if (kpiDoneSub) kpiDoneSub.textContent = `${doneItems.length} shipments completed`;
+      if (kpiUrgent) kpiUrgent.textContent = urgentItems.length;
+      if (kpiUnsched) kpiUnsched.textContent = fmtNum(unscheduled);
+
+      const items = state.exports
+        .filter((e) => {
+          if (state.exportModelFilter !== "all" && e.modelId !== state.exportModelFilter) return false;
+          if (state.exportFilter === "planned") return e.status !== "exported";
+          if (state.exportFilter === "exported") return e.status === "exported";
+          if (state.exportFilter === "urgent") return e.status !== "exported" && e.date <= today;
+          return true;
+        })
+        .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+      const listEl = document.getElementById("exports-list");
+      const emptyEl = document.getElementById("exports-empty");
+      if (!listEl) return;
+
+      if (items.length === 0) {
+        listEl.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add("hidden");
+      listEl.innerHTML = items.map((ex) => buildExportRowHTML(ex)).join("");
+    }
+
+    function buildExportRowHTML(ex) {
+      const m = state.models.find((item) => item.id === ex.modelId);
+      const ref = m ? m.reference : "Unknown Model";
+      const pedido = m ? m.pedido : "—";
+      const thumb = m && m.image ? m.image : createGarmentPlaceholder(ref, "jacket");
+      const today = isoDate();
+      const isDone = ex.status === "exported";
+      const isOverdue = !isDone && ex.date < today;
+      const isToday = !isDone && ex.date === today;
+
+      let badgeHtml = `<span class="tag-pill">Planned</span>`;
+      if (isDone) badgeHtml = `<span class="tag-pill done">Exported</span>`;
+      else if (isOverdue) badgeHtml = `<span class="tag-pill overdue">Overdue</span>`;
+      else if (isToday) badgeHtml = `<span class="tag-pill urgent">Due Today</span>`;
+
+      return `
+        <div class="export-row">
+          <div class="export-row-left">
+            <img src="${esc(thumb)}" alt="${esc(ref)}" class="export-thumb" />
+            <div style="min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="mono" style="font-weight: 600; font-size: 13.5px;">${esc(ref)}</span>
+                <span class="mono" style="font-size: 11.5px; color: var(--text-muted);">${esc(pedido)}</span>
+                ${badgeHtml}
+              </div>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">
+                Date: <strong style="color: var(--text-primary);">${fmtPrettyDate(ex.date)}</strong>
+                ${ex.note ? ` &bull; ${esc(ex.note)}` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div class="export-row-right">
+            <div class="mono tabular" style="font-size: 14px; font-weight: 600;">${fmtNum(ex.pcs)} pcs</div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="btn btn-sm" data-action="toggle-export-status" data-id="${esc(ex.id)}">
+                ${isDone ? "Revert to Planned" : "Mark Exported"}
+              </button>
+              <button type="button" class="btn btn-icon-sm" data-action="edit-export" data-id="${esc(ex.id)}" title="Edit Forecast">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-icon-sm" data-action="delete-export" data-id="${esc(ex.id)}" title="Delete Forecast">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalendar() {
+      const year = state.calendarDate.getFullYear();
+      const month = state.calendarDate.getMonth();
+      const titleEl = document.getElementById("cal-month-title");
+      const gridEl = document.getElementById("calendar-grid");
+      if (!gridEl) return;
+
+      if (titleEl) {
+        titleEl.textContent = new Date(year, month, 1).toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      const firstDay = new Date(year, month, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const gridStart = new Date(year, month, 1 - startOffset);
+      const todayISO = isoDate();
+
+      let cellsHtml = "";
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(gridStart);
+        d.setDate(gridStart.getDate() + i);
+        const dayISO = isoDate(d);
+        const isOther = d.getMonth() !== month;
+        const isToday = dayISO === todayISO;
+        const isSelected = state.selectedDay === dayISO;
+
+        const dayExports = state.exports.filter((e) => e.date === dayISO);
+        const totalDayPcs = dayExports.reduce((s, e) => s + Number(e.pcs || 0), 0);
+
+        const chipsHtml = dayExports
+          .slice(0, 2)
+          .map((ex) => {
+            const m = state.models.find((item) => item.id === ex.modelId);
+            const ref = m ? m.reference : "Model";
+            return `<div class="cal-event-chip ${ex.status === "exported" ? "exported" : ""}">${esc(ref)} &bull; ${fmtNum(ex.pcs)}</div>`;
+          })
+          .join("");
+
+        const moreHtml =
+          dayExports.length > 2
+            ? `<div style="font-size: 10px; color: var(--text-muted);">+${dayExports.length - 2} more</div>`
+            : "";
+
+        cellsHtml += `
+          <div class="cal-day ${isOther ? "other-month" : ""} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" data-cal-day="${dayISO}">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="cal-day-num tabular">${d.getDate()}</span>
+              ${totalDayPcs > 0 ? `<span class="mono tabular" style="font-size: 10px; color: var(--text-secondary);">${fmtNum(totalDayPcs)}</span>` : ""}
+            </div>
+            ${chipsHtml}
+            ${moreHtml}
+          </div>
+        `;
+      }
+
+      gridEl.innerHTML = cellsHtml;
+      renderCalendarDayPanel();
+    }
+
+    function renderCalendarDayPanel() {
+      const panel = document.getElementById("cal-day-panel");
+      if (!panel) return;
+      if (!state.selectedDay) {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      panel.classList.remove("hidden");
+      const dayExports = state.exports.filter((e) => e.date === state.selectedDay);
+      const totalPcs = dayExports.reduce((s, e) => s + Number(e.pcs || 0), 0);
+
+      const title = document.getElementById("cal-day-title");
+      const sub = document.getElementById("cal-day-sub");
+      const list = document.getElementById("cal-day-list");
+
+      if (title) title.textContent = fmtPrettyDate(state.selectedDay);
+      if (sub) sub.textContent = `${dayExports.length} shipment(s) • ${fmtNum(totalPcs)} total pieces`;
+
+      if (list) {
+        list.innerHTML =
+          dayExports.length > 0
+            ? dayExports.map((ex) => buildExportRowHTML(ex)).join("")
+            : `<div style="font-size: 12.5px; color: var(--text-muted); padding: 8px 0;">No exports scheduled on this date yet.</div>`;
+      }
+    }
+
+    function renderNotifications() {
+      const alerts = buildAlerts();
+      const unread = alerts.filter((a) => !state.readNotifs.includes(a.id));
+
+      const badge = document.getElementById("notif-badge");
+      const mBadge = document.getElementById("mobile-notif-badge");
+      if (badge) {
+        badge.textContent = unread.length;
+        badge.classList.toggle("visible", unread.length > 0);
+      }
+      if (mBadge) {
+        mBadge.textContent = unread.length;
+        mBadge.classList.toggle("visible", unread.length > 0);
+      }
+
+      const listEl = document.getElementById("notifs-list");
+      if (!listEl) return;
+
+      if (alerts.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state" style="padding: 32px 16px;">
+            <div style="font-size: 13.5px; font-weight: 600;">All clear</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">No overdue exports or unassigned pending models.</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = alerts
+        .map((a) => {
+          const isUnread = !state.readNotifs.includes(a.id);
+          const pillClass = a.level === "OVERDUE" ? "overdue" : a.level === "TODAY" ? "urgent" : "";
+          return `
+            <div class="notif-card ${isUnread ? "unread" : ""}">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span class="tag-pill ${pillClass}">${esc(a.level)}</span>
+                ${
+                  isUnread
+                    ? `<button type="button" class="btn btn-sm" style="height: 24px; font-size: 11px;" data-action="mark-notif-read" data-id="${esc(a.id)}">Dismiss</button>`
+                    : `<span style="font-size: 11px; color: var(--text-muted);">Read</span>`
+                }
+              </div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">${esc(a.title)}</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">${esc(a.desc)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // 8. Modals, Tabs & Actions
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+      const drawer = document.getElementById("drawer-notifs");
+      if (drawer) drawer.classList.remove("open");
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      const tEl = document.getElementById("confirm-title");
+      const mEl = document.getElementById("confirm-message");
+      if (tEl) tEl.textContent = title;
+      if (mEl) mEl.textContent = message;
+      state.confirmFn = onConfirm;
+      openModal("modal-confirm");
+    }
+
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+    }
+
+    function syncModelAssignmentFields() {
+      const statusEl = document.getElementById("model-status");
+      const chainGroup = document.getElementById("model-chain-group");
+      const companyGroup = document.getElementById("model-company-group");
+      if (!statusEl) return;
+      const status = statusEl.value;
+      if (chainGroup) chainGroup.classList.toggle("hidden", status !== "in_house");
+      if (companyGroup) companyGroup.classList.toggle("hidden", status !== "external");
+    }
+
+    function openModelModal(modelId = null) {
+      const m = modelId ? state.models.find((item) => item.id === modelId) : null;
+      document.getElementById("modal-model-title").textContent = m ? `Edit ${m.reference}` : "New Garment Model";
+      document.getElementById("model-id").value = m ? m.id : "";
+      document.getElementById("model-ref").value = m ? m.reference : "";
+      document.getElementById("model-pcs").value = m ? m.pcs : "";
+      document.getElementById("model-pedido").value = m ? m.pedido : "";
+      document.getElementById("model-corte").value = m ? m.corte : "";
+      document.getElementById("model-status").value = m ? m.status : "in_house";
+      document.getElementById("model-chain").value = m && m.chain ? m.chain : "Chaîne 1";
+      document.getElementById("model-company").value = m && m.company ? m.company : "";
+      document.getElementById("model-note").value = m && m.note ? m.note : "";
+
+      state.tempImage = m && m.image ? m.image : "";
+      document.getElementById("model-img-preview").src =
+        state.tempImage || createGarmentPlaceholder(m ? m.reference : "NEW MODEL", "jacket");
+      document.getElementById("model-img-input").value = "";
+
+      syncModelAssignmentFields();
+      openModal("modal-model");
+    }
+
+    function openNoteModal(modelId) {
+      const m = state.models.find((item) => item.id === modelId);
+      if (!m) return;
+      document.getElementById("note-model-id").value = m.id;
+      document.getElementById("note-modal-sub").textContent = `${m.reference} • ${m.pedido}`;
+      document.getElementById("note-textarea").value = m.note || "";
+      openModal("modal-note");
+    }
+
+    function openImageViewer(modelId) {
+      const m = state.models.find((item) => item.id === modelId);
+      if (!m) return;
+      document.getElementById("image-viewer-title").textContent = m.reference;
+      document.getElementById("image-viewer-sub").textContent = `Pedido: ${m.pedido} • Corte: ${m.corte} • ${fmtNum(m.pcs)} pcs`;
+      document.getElementById("image-viewer-img").src = m.image || createGarmentPlaceholder(m.reference, "jacket");
+      openModal("modal-image");
+    }
+
+    function openExportModal(exportId = null, prefillModelId = null, prefillDate = null) {
+      if (state.models.length === 0) {
+        showToast("Create at least one model before scheduling an export");
+        return;
+      }
+
+      const ex = exportId ? state.exports.find((item) => item.id === exportId) : null;
+      document.getElementById("modal-export-title").textContent = ex ? "Edit Export Forecast" : "New Export Forecast";
+      document.getElementById("export-id").value = ex ? ex.id : "";
+
+      const modelSelect = document.getElementById("export-model-id");
+      const targetModelId = ex ? ex.modelId : prefillModelId || state.models[0].id;
+      modelSelect.innerHTML = state.models
+        .map((m) => `<option value="${esc(m.id)}" ${m.id === targetModelId ? "selected" : ""}>${esc(m.reference)} (${fmtNum(m.pcs)} pcs)</option>`)
+        .join("");
+
+      document.getElementById("export-date").value = ex ? ex.date : prefillDate || isoDate();
+      document.getElementById("export-pcs").value = ex ? ex.pcs : "";
+      document.getElementById("export-status").value = ex ? ex.status : "planned";
+      document.getElementById("export-note").value = ex && ex.note ? ex.note : "";
+
+      openModal("modal-export");
+    }
+
+    function openSyncModal() {
+      document.getElementById("workspace-id-input").value = workspaceId;
+      openModal("modal-sync");
+    }
+
+    async function moveModelCustomOrder(modelId, direction) {
+      const ordered = getFilteredModels();
+      const idx = ordered.findIndex((m) => m.id === modelId);
+      const swapIdx = idx + direction;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= ordered.length) return;
+
+      const batch = writeBatch(db);
+      ordered.forEach((item, i) => {
+        let newOrder = i;
+        if (i === idx) newOrder = swapIdx;
+        else if (i === swapIdx) newOrder = idx;
+        batch.update(doc(db, "workspaces", workspaceId, "models", item.id), { customOrder: newOrder });
+      });
+      await batch.commit();
+      showToast("Custom queue order updated");
+    }
+
+    // 9. Event Listeners
+    function initEventListeners() {
+      // Login Submit
+      const loginForm = document.getElementById("form-login");
+      if (loginForm) {
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("login-email").value.trim();
+          const password = document.getElementById("login-password").value;
+          const errBox = document.getElementById("auth-error-box");
+          const btn = document.getElementById("btn-login-submit");
+
+          if (errBox) errBox.classList.remove("visible");
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = "Signing in...";
+          }
+
+          try {
+            await signInWithEmailAndPassword(auth, email, password);
+            document.getElementById("login-password").value = "";
+            showToast("Signed in successfully");
+          } catch (err) {
+            let msg = "Unable to sign in. Verify your email and password.";
+            if (
+              err &&
+              (err.code === "auth/invalid-credential" ||
+                err.code === "auth/user-not-found" ||
+                err.code === "auth/wrong-password")
+            ) {
+              msg = "Invalid credentials or unauthorized account.";
+            } else if (err && err.code === "auth/too-many-requests") {
+              msg = "Too many failed attempts. Please wait a moment and try again.";
+            } else if (err && err.message) {
+              msg = err.message;
+            }
+            if (errBox) {
+              errBox.textContent = msg;
+              errBox.classList.add("visible");
+            }
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = "Sign In";
+            }
+          }
+        });
+      }
+
+      // Sign Out
+      const btnSignOut = document.getElementById("btn-sign-out");
+      if (btnSignOut) {
+        btnSignOut.addEventListener("click", () => {
+          openConfirm("Sign Out", "Are you sure you want to sign out of ModelFlow on this device?", async () => {
+            await signOut(auth);
+            showToast("Signed out");
+          });
+        });
+      }
+
+      // Navigation Tabs
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      // Header & Empty Buttons
+      document.getElementById("btn-header-new-model")?.addEventListener("click", () => openModelModal(null));
+      document.getElementById("btn-empty-new-model")?.addEventListener("click", () => openModelModal(null));
+      document.getElementById("btn-new-export")?.addEventListener("click", () => openExportModal(null));
+      document.getElementById("btn-empty-new-export")?.addEventListener("click", () => openExportModal(null));
+      document.getElementById("btn-sync-modal")?.addEventListener("click", openSyncModal);
+      document.getElementById("btn-banner-open-rule")?.addEventListener("click", openSyncModal);
+
+      // Search & Sort
+      document.getElementById("search-input")?.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderModels();
+      });
+
+      document.getElementById("sort-select")?.addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderModels();
+      });
+
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          state.statusFilter = pill.getAttribute("data-filter");
+          renderModels();
+        });
+      });
+
+      // Exports Filters
+      document.getElementById("export-model-filter")?.addEventListener("change", (e) => {
+        state.exportModelFilter = e.target.value;
+        renderExports();
+      });
+
+      document.getElementById("export-filter-select")?.addEventListener("change", (e) => {
+        state.exportFilter = e.target.value;
+        renderExports();
+      });
+
+      // Calendar Navigation
+      document.getElementById("btn-cal-prev")?.addEventListener("click", () => {
+        state.calendarDate.setMonth(state.calendarDate.getMonth() - 1);
+        renderCalendar();
+      });
+
+      document.getElementById("btn-cal-next")?.addEventListener("click", () => {
+        state.calendarDate.setMonth(state.calendarDate.getMonth() + 1);
+        renderCalendar();
+      });
+
+      document.getElementById("btn-cal-today")?.addEventListener("click", () => {
+        state.calendarDate = new Date();
+        state.selectedDay = isoDate();
+        renderCalendar();
+      });
+
+      document.getElementById("btn-cal-add-export")?.addEventListener("click", () => {
+        openExportModal(null, null, state.selectedDay || isoDate());
+      });
+
+      document.getElementById("calendar-grid")?.addEventListener("click", (e) => {
+        const cell = e.target.closest("[data-cal-day]");
+        if (!cell) return;
+        state.selectedDay = cell.getAttribute("data-cal-day");
+        renderCalendar();
+      });
+
+      // Model Form & Image Compression
+      document.getElementById("model-status")?.addEventListener("change", syncModelAssignmentFields);
+
+      document.getElementById("model-img-input")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImage(file);
+          state.tempImage = compressed;
+          document.getElementById("model-img-preview").src = compressed;
+        } catch (err) {
+          showToast("Could not process selected image");
+        }
+      });
+
+      document.getElementById("form-model")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const existingId = document.getElementById("model-id").value;
+        const reference = document.getElementById("model-ref").value.trim();
+        const pcs = Number(document.getElementById("model-pcs").value || 0);
+        const pedido = document.getElementById("model-pedido").value.trim();
+        const corte = document.getElementById("model-corte").value.trim();
+        const status = document.getElementById("model-status").value;
+        const chain = document.getElementById("model-chain").value.trim() || "Chaîne 1";
+        const company = document.getElementById("model-company").value.trim();
+        const note = document.getElementById("model-note").value.trim();
+
+        const payload = {
+          reference,
+          pcs,
+          pedido,
+          corte,
+          status,
+          chain: status === "in_house" ? chain : "",
+          company: status === "external" ? company : "",
+          note,
+          image: state.tempImage || createGarmentPlaceholder(reference, "jacket")
+        };
+
+        try {
+          if (existingId) {
+            await updateDoc(doc(db, "workspaces", workspaceId, "models", existingId), payload);
+            showToast("Model updated");
+          } else {
+            const newId = uid("mdl");
+            await setDoc(doc(db, "workspaces", workspaceId, "models", newId), {
+              ...payload,
+              customOrder: state.models.length,
+              createdAt: Date.now()
+            });
+            showToast("Model added");
+          }
+          closeModal("modal-model");
+        } catch (err) {
+          showToast("Error saving model: " + err.message);
+        }
+      });
+
+      // Quick Note Form
+      document.getElementById("form-note")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const modelId = document.getElementById("note-model-id").value;
+        const note = document.getElementById("note-textarea").value.trim();
+        try {
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), { note });
+          closeModal("modal-note");
+          showToast("Note saved");
+        } catch (err) {
+          showToast("Error saving note: " + err.message);
+        }
+      });
+
+      // Export Forecast Form
+      document.getElementById("form-export")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const existingId = document.getElementById("export-id").value;
+        const payload = {
+          modelId: document.getElementById("export-model-id").value,
+          date: document.getElementById("export-date").value,
+          pcs: Number(document.getElementById("export-pcs").value || 0),
+          status: document.getElementById("export-status").value,
+          note: document.getElementById("export-note").value.trim()
+        };
+
+        try {
+          if (existingId) {
+            await updateDoc(doc(db, "workspaces", workspaceId, "exports", existingId), payload);
+            showToast("Export forecast updated");
+          } else {
+            await setDoc(doc(db, "workspaces", workspaceId, "exports", uid("exp")), payload);
+            showToast("Export forecast scheduled");
+          }
+          closeModal("modal-export");
+        } catch (err) {
+          showToast("Error saving export: " + err.message);
+        }
+      });
+
+      // Workspace Switch & Rule Copy
+      document.getElementById("btn-save-workspace")?.addEventListener("click", () => {
+        const val = document.getElementById("workspace-id-input").value.trim();
+        if (val.length < 6) {
+          showToast("Workspace ID must be at least 6 characters");
+          return;
+        }
+        workspaceId = val;
+        localStorage.setItem(WORKSPACE_KEY, workspaceId);
+        closeModal("modal-sync");
+        initFirestoreSync();
+        showToast(`Connected to workspace: ${workspaceId}`);
+      });
+
+      document.getElementById("btn-copy-rule")?.addEventListener("click", () => {
+        const text = document.getElementById("security-rule-pre").textContent;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Firestore security rule copied");
+      });
+
+      // Notifications Drawer
+      document.getElementById("btn-open-notifs")?.addEventListener("click", () => {
+        document.getElementById("drawer-notifs").classList.add("open");
+      });
+      document.getElementById("btn-mobile-notifs")?.addEventListener("click", () => {
+        document.getElementById("drawer-notifs").classList.add("open");
+      });
+      document.getElementById("btn-close-notifs")?.addEventListener("click", () => {
+        document.getElementById("drawer-notifs").classList.remove("open");
+      });
+      document.getElementById("btn-mark-all-read")?.addEventListener("click", markAllAlertsRead);
+
+      // Modal Close & Confirm
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      document.getElementById("drawer-notifs")?.addEventListener("click", (e) => {
+        if (e.target.id === "drawer-notifs") e.target.classList.remove("open");
+      });
+
+      document.getElementById("btn-confirm-proceed")?.addEventListener("click", async () => {
+        const fn = state.confirmFn;
+        state.confirmFn = null;
+        closeModal("modal-confirm");
+        if (typeof fn === "function") await fn();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllModals();
+      });
+
+      // Delegated Card, Export & Notification Actions
+      document.addEventListener("click", async (e) => {
+        const el = e.target.closest("[data-action]");
+        if (!el) return;
+        const action = el.getAttribute("data-action");
+        const id = el.getAttribute("data-id");
+
+        if (action === "view-image") {
+          openImageViewer(id);
+        } else if (action === "edit-model") {
+          openModelModal(id);
+        } else if (action === "edit-note") {
+          openNoteModal(id);
+        } else if (action === "quick-export") {
+          openExportModal(null, id);
+        } else if (action === "move-prev") {
+          await moveModelCustomOrder(id, -1);
+        } else if (action === "move-next") {
+          await moveModelCustomOrder(id, 1);
+        } else if (action === "delete-model") {
+          const m = state.models.find((item) => item.id === id);
+          openConfirm(
+            "Delete Model",
+            `Delete "${m ? m.reference : "this model"}" and all of its scheduled export forecasts?`,
+            async () => {
+              const batch = writeBatch(db);
+              batch.delete(doc(db, "workspaces", workspaceId, "models", id));
+              state.exports
+                .filter((ex) => ex.modelId === id)
+                .forEach((ex) => batch.delete(doc(db, "workspaces", workspaceId, "exports", ex.id)));
+              await batch.commit();
+              showToast("Model deleted");
+            }
+          );
+        } else if (action === "toggle-export-status") {
+          const ex = state.exports.find((item) => item.id === id);
+          if (!ex) return;
+          const nextStatus = ex.status === "exported" ? "planned" : "exported";
+          await updateDoc(doc(db, "workspaces", workspaceId, "exports", id), { status: nextStatus });
+          showToast(nextStatus === "exported" ? "Marked as Exported" : "Reverted to Planned");
+        } else if (action === "edit-export") {
+          openExportModal(id);
+        } else if (action === "delete-export") {
+          openConfirm("Delete Export Forecast", "Remove this export forecast from the schedule?", async () => {
+            await deleteDoc(doc(db, "workspaces", workspaceId, "exports", id));
+            showToast("Export forecast deleted");
+          });
+        } else if (action === "mark-notif-read") {
+          markAlertRead(id);
+        }
+      });
+
+      // Delegated Inline Chain / Company Change
+      document.addEventListener("change", async (e) => {
+        const el = e.target.closest('[data-action="inline-assign"]');
+        if (!el) return;
+        const id = el.getAttribute("data-id");
+        const val = el.value;
+
+        if (val === "ext_prompt") {
+          openModelModal(id);
+          document.getElementById("model-status").value = "external";
+          syncModelAssignmentFields();
+          setTimeout(() => document.getElementById("model-company").focus(), 60);
+          return;
+        }
+
+        if (val.startsWith("chain:")) {
+          const chainName = val.slice(6);
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", id), {
+            status: "in_house",
+            chain: chainName,
+            company: ""
+          });
+          showToast(`Assigned to ${chainName}`);
+        } else if (val.startsWith("ext:")) {
+          const companyName = val.slice(4);
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", id), {
+            status: "external",
+            company: companyName,
+            chain: ""
+          });
+          showToast(`Assigned to ${companyName}`);
+        } else if (val === "status:pending") {
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", id), {
+            status: "pending",
+            chain: "",
+            company: ""
+          });
+          showToast("Status set to Pending");
+        } else if (val === "status:completed") {
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", id), {
+            status: "completed"
+          });
+          showToast("Marked as Production Completed");
+        }
+      });
+    }
+
+    initEventListeners();
+  </script>
+</body>
+</html>
