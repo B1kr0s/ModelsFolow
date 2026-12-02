@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#09090B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="monetag" content="9bd123b3fa0fb15f1573c84e795f1863" />
   <title>ModelFlow — Production &amp; Export Control</title>
 
   <style>
@@ -1424,6 +1425,78 @@
       text-align: center;
     }
 
+    /* Non-Intrusive Bottom Ad / Sponsor Slot */
+    .ad-banner-wrap {
+      margin-top: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ad-banner-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ad-dismiss-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .ad-dismiss-btn:hover {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .ad-slot-inner {
+      width: 100%;
+      max-width: 728px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+    }
+
+    .ad-fallback-link {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .ad-fallback-link:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1884,6 +1957,15 @@
       </div>
     </section>
 
+    <!-- Non-Intrusive Bottom Ad / Sponsor Slot -->
+    <aside id="ad-banner-wrap" class="ad-banner-wrap hidden" aria-label="Sponsored">
+      <div class="ad-banner-header">
+        <span>Sponsored</span>
+        <button type="button" id="btn-dismiss-ad" class="ad-dismiss-btn" title="Hide banner">&times;</button>
+      </div>
+      <div id="ad-slot-inner" class="ad-slot-inner"></div>
+    </aside>
+
   </main>
 
   <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
@@ -2251,6 +2333,18 @@ service cloud.firestore {
     const WORKSPACE_KEY = "modelflow_workspace_id";
     const READ_NOTIFS_KEY = "modelflow_read_notifs_v2";
 
+    // Non-Intrusive Ad / Sponsor Configuration
+    // Set enabled: true and paste your ad network banner code (e.g., Adsterra 728x90 or 320x50)
+    const AD_CONFIG = {
+      enabled: false,
+      htmlSnippet: "",
+      sponsorCard: {
+        title: "Partner Space",
+        subtitle: "Reserved for textile & logistics partners.",
+        url: ""
+      }
+    };
+
     function resolveWorkspaceId() {
       const stored = (localStorage.getItem(WORKSPACE_KEY) || "").trim();
       if (stored.length >= 6) return stored;
@@ -2471,9 +2565,12 @@ service cloud.firestore {
         if (gate) gate.classList.add("hidden");
         if (splash) splash.classList.add("hidden");
         if (loginCard) loginCard.classList.add("hidden");
+        initAdSlot();
         initFirestoreSync();
       } else {
         stopFirestoreListeners();
+        const adWrap = document.getElementById("ad-banner-wrap");
+        if (adWrap) adWrap.classList.add("hidden");
         state.models = [];
         state.exports = [];
         renderAll();
@@ -2482,6 +2579,33 @@ service cloud.firestore {
         if (gate) gate.classList.remove("hidden");
       }
     });
+
+    function initAdSlot() {
+      const wrap = document.getElementById("ad-banner-wrap");
+      const inner = document.getElementById("ad-slot-inner");
+      if (!wrap || !inner) return;
+
+      if (!AD_CONFIG.enabled || sessionStorage.getItem("modelflow_ad_dismissed") === "1") {
+        wrap.classList.add("hidden");
+        return;
+      }
+
+      inner.innerHTML = "";
+      if (AD_CONFIG.htmlSnippet && AD_CONFIG.htmlSnippet.trim()) {
+        const fragment = document.createRange().createContextualFragment(AD_CONFIG.htmlSnippet);
+        inner.appendChild(fragment);
+      } else if (AD_CONFIG.sponsorCard && AD_CONFIG.sponsorCard.title) {
+        const href = AD_CONFIG.sponsorCard.url || "#";
+        inner.innerHTML = `
+          <a class="ad-fallback-link" href="${esc(href)}" ${AD_CONFIG.sponsorCard.url ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="return false;"'}>
+            <span><strong style="color: var(--text-primary);">${esc(AD_CONFIG.sponsorCard.title)}</strong> &mdash; ${esc(AD_CONFIG.sponsorCard.subtitle)}</span>
+            <span class="tag-pill">Info</span>
+          </a>
+        `;
+      }
+
+      wrap.classList.remove("hidden");
+    }
 
     // 5. Cloud Firestore Helpers & One-Time Starter Seeding
     function modelsCol() {
@@ -3657,6 +3781,11 @@ service cloud.firestore {
         state.confirmFn = null;
         closeModal("modal-confirm");
         if (typeof fn === "function") await fn();
+      });
+
+      document.getElementById("btn-dismiss-ad")?.addEventListener("click", () => {
+        sessionStorage.setItem("modelflow_ad_dismissed", "1");
+        document.getElementById("ad-banner-wrap")?.classList.add("hidden");
       });
 
       document.addEventListener("keydown", (e) => {
