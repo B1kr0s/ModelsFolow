@@ -6,32 +6,64 @@
   <meta name="theme-color" content="#09090B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="monetag" content="9bd123b3fa0fb15f1573c84e795f1863" />
   <title>ModelFlow — Production &amp; Export Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS & MONOCHROME EXECUTIVE PALETTE
+       1. DESIGN TOKENS — EXECUTIVE ATELIER PALETTE (DARK & DAYLIGHT)
        ===================================================================== */
     :root {
-      --bg-canvas: #09090B;
-      --bg-surface: #111113;
-      --bg-elevated: #18181B;
-      --bg-hover: #202024;
-      --border-hairline: #27272A;
-      --border-strong: #3F3F46;
-      --text-primary: #FAFAFA;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
-      --accent-blue: #3B82F6;
+      --bg-canvas: #07090E;
+      --bg-gradient: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.14), transparent 70%);
+      --bg-header: rgba(9, 12, 20, 0.82);
+      --bg-surface: #0E121B;
+      --bg-elevated: #151B28;
+      --bg-hover: #1C2436;
+      --bg-input: #090C14;
+      --border-hairline: rgba(148, 163, 184, 0.13);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-primary: #6366F1;
+      --accent-primary-hover: #4F46E5;
+      --accent-primary-glow: rgba(99, 102, 241, 0.28);
+      --accent-blue: #38BDF8;
       --accent-emerald: #10B981;
       --accent-amber: #F59E0B;
-      --accent-red: #EF4444;
-      --radius-sm: 6px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --accent-red: #F43F5E;
+      --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+      --shadow-card-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.65);
+      --radius-sm: 7px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F1F5F9;
+      --bg-gradient: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.1), transparent 70%);
+      --bg-header: rgba(255, 255, 255, 0.86);
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F8FAFC;
+      --bg-hover: #EEF2F6;
+      --bg-input: #F8FAFC;
+      --border-hairline: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-primary: #4F46E5;
+      --accent-primary-hover: #4338CA;
+      --accent-primary-glow: rgba(79, 70, 229, 0.22);
+      --shadow-card: 0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-card-hover: 0 12px 26px -6px rgba(15, 23, 42, 0.12);
     }
 
     *, *::before, *::after {
@@ -42,6 +74,8 @@
 
     html, body {
       background-color: var(--bg-canvas);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -50,17 +84,18 @@
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     body {
       display: flex;
       flex-direction: column;
-      padding-bottom: 74px;
+      padding-bottom: 78px;
     }
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 24px;
+        padding-bottom: 28px;
       }
     }
 
@@ -82,14 +117,14 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--bg-canvas);
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #27272A;
+      background: var(--border-strong);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #3F3F46;
+      background: var(--text-muted);
     }
 
     /* Icons */
@@ -97,7 +132,7 @@
       width: 16px;
       height: 16px;
       stroke: currentColor;
-      stroke-width: 1.85;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
       fill: none;
@@ -115,7 +150,7 @@
     /* Layout Container */
     .container {
       width: 100%;
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -135,16 +170,17 @@
       justify-content: center;
       gap: 6px;
       height: 36px;
-      padding: 0 13px;
+      padding: 0 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-hairline);
       background-color: var(--bg-elevated);
+      box-shadow: var(--highlight-top);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
       user-select: none;
     }
@@ -152,6 +188,7 @@
     .btn:hover {
       background-color: var(--bg-hover);
       border-color: var(--border-strong);
+      transform: translateY(-0.5px);
     }
 
     .btn:active {
@@ -165,26 +202,28 @@
     }
 
     .btn-primary {
-      background-color: var(--text-primary);
-      color: var(--bg-canvas);
-      border-color: var(--text-primary);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 14px var(--accent-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       font-weight: 600;
     }
 
     .btn-primary:hover {
-      background-color: #E4E4E7;
-      border-color: #E4E4E7;
+      background: linear-gradient(135deg, #6D70F5, var(--accent-primary));
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 20px var(--accent-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .btn-danger {
-      background-color: rgba(239, 68, 68, 0.12);
-      color: #F87171;
-      border-color: rgba(239, 68, 68, 0.3);
+      background-color: rgba(244, 63, 94, 0.12);
+      color: #FB7185;
+      border-color: rgba(244, 63, 94, 0.32);
     }
 
     .btn-danger:hover {
-      background-color: rgba(239, 68, 68, 0.22);
-      border-color: rgba(239, 68, 68, 0.5);
+      background-color: rgba(244, 63, 94, 0.22);
+      border-color: rgba(244, 63, 94, 0.5);
     }
 
     .btn-sm {
@@ -195,8 +234,8 @@
     }
 
     .btn-icon {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       padding: 0;
     }
 
@@ -209,7 +248,7 @@
 
     .input-control, .select-control, .textarea-control {
       width: 100%;
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-input);
       color: var(--text-primary);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
@@ -217,7 +256,7 @@
       font-size: 13px;
       padding: 8px 12px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .input-control, .select-control {
@@ -231,8 +270,8 @@
     }
 
     .input-control:focus, .select-control:focus, .textarea-control:focus {
-      border-color: var(--border-strong);
-      box-shadow: 0 0 0 2px rgba(250, 250, 250, 0.06);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-glow);
     }
 
     .input-control::placeholder, .textarea-control::placeholder {
@@ -247,6 +286,7 @@
       inset: 0;
       z-index: 80;
       background-color: var(--bg-canvas);
+      background-image: radial-gradient(circle at 50% 25%, rgba(99, 102, 241, 0.18), transparent 60%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -266,11 +306,11 @@
     }
 
     .auth-spinner {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 2px solid var(--border-hairline);
-      border-top-color: var(--text-primary);
+      border: 2.5px solid var(--border-hairline);
+      border-top-color: var(--accent-primary);
       animation: spinLoader 0.75s linear infinite;
     }
 
@@ -280,12 +320,12 @@
 
     .auth-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7), var(--highlight-top);
       border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+      padding: 30px 26px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -302,9 +342,9 @@
       display: none;
       padding: 10px 12px;
       border-radius: var(--radius-md);
-      background-color: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #FCA5A5;
+      background-color: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #FDA4AF;
       font-size: 12px;
     }
 
@@ -319,9 +359,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background-color: rgba(9, 9, 11, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background-color: var(--bg-header);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -329,34 +369,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 58px;
+      height: 62px;
       gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), #38BDF8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 12px var(--accent-primary-glow);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-primary);
+      color: #FFFFFF;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--text-primary);
       white-space: nowrap;
     }
@@ -364,8 +405,9 @@
     .brand-subtitle {
       display: none;
       font-size: 12px;
+      font-weight: 500;
       color: var(--text-muted);
-      padding-left: 10px;
+      padding-left: 11px;
       border-left: 1px solid var(--border-hairline);
     }
 
@@ -382,34 +424,56 @@
     }
 
     .user-chip {
-      display: none;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 34px;
+      gap: 7px;
+      height: 35px;
       padding: 0 10px;
       border-radius: var(--radius-md);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       font-size: 11.5px;
       color: var(--text-secondary);
-      max-width: 190px;
-    }
-
-    @media (min-width: 960px) {
-      .user-chip {
-        display: inline-flex;
-      }
+      max-width: 245px;
     }
 
     .user-chip-text {
+      display: none;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
+    @media (min-width: 960px) {
+      .user-chip-text {
+        display: inline;
+      }
+    }
+
+    .role-badge {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .role-badge.admin {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+      color: #FFFFFF;
+    }
+
+    .role-badge.viewer {
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
     .sync-pill {
-      height: 34px;
-      padding: 0 10px;
+      height: 35px;
+      padding: 0 11px;
       font-size: 11.5px;
       color: var(--text-secondary);
       background-color: var(--bg-surface);
@@ -431,9 +495,18 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
-    .dot-emerald { background-color: var(--accent-emerald); }
-    .dot-amber { background-color: var(--accent-amber); }
-    .dot-red { background-color: var(--accent-red); }
+    .dot-emerald {
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+    }
+    .dot-amber {
+      background-color: var(--accent-amber);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+    }
+    .dot-red {
+      background-color: var(--accent-red);
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.55);
+    }
 
     .notif-btn {
       position: relative;
@@ -443,28 +516,33 @@
       position: absolute;
       top: -4px;
       right: -4px;
-      min-width: 17px;
-      height: 17px;
+      min-width: 18px;
+      height: 18px;
       padding: 0 4px;
       border-radius: 999px;
-      background-color: var(--text-primary);
-      color: var(--bg-canvas);
+      background-color: var(--accent-red);
+      color: #FFFFFF;
       font-size: 10px;
       font-weight: 700;
       display: none;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.45);
     }
 
     .notif-badge.visible {
       display: flex;
     }
 
-    /* Desktop Sub-Nav */
+    /* Desktop Sub-Nav — Segmented Executive Bar */
     .desktop-nav {
       display: none;
       border-top: 1px solid var(--border-hairline);
-      background-color: var(--bg-canvas);
+      background-color: rgba(7, 9, 14, 0.35);
+    }
+
+    [data-theme="light"] .desktop-nav {
+      background-color: rgba(241, 245, 249, 0.65);
     }
 
     @media (min-width: 768px) {
@@ -476,8 +554,8 @@
     .desktop-nav-list {
       display: flex;
       align-items: center;
-      gap: 24px;
-      height: 42px;
+      gap: 8px;
+      height: 46px;
     }
 
     .nav-tab {
@@ -485,42 +563,50 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      height: 100%;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
       background: none;
-      border: none;
-      color: var(--text-muted);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .nav-tab:hover {
-      color: var(--text-secondary);
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
     }
 
     .nav-tab.active {
       color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16), var(--highlight-top);
+      font-weight: 600;
     }
 
-    .nav-tab.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background-color: var(--text-primary);
+    .nav-tab.active svg {
+      color: var(--accent-primary);
     }
 
     .tab-count {
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-hairline);
       font-size: 11px;
+      font-weight: 600;
       color: var(--text-secondary);
+    }
+
+    .nav-tab.active .tab-count {
+      background-color: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: var(--accent-primary);
     }
 
     /* Mobile Bottom Nav */
@@ -531,11 +617,11 @@
       bottom: 0;
       z-index: 30;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 60px;
-      background-color: rgba(17, 17, 19, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      grid-template-columns: repeat(5, 1fr);
+      height: 62px;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-hairline);
     }
 
@@ -562,7 +648,8 @@
     }
 
     .mobile-nav-btn.active {
-      color: var(--text-primary);
+      color: var(--accent-primary);
+      font-weight: 600;
     }
 
     .mobile-notif-dot {
@@ -573,8 +660,8 @@
       height: 15px;
       padding: 0 3px;
       border-radius: 999px;
-      background-color: var(--text-primary);
-      color: var(--bg-canvas);
+      background-color: var(--accent-red);
+      color: #FFFFFF;
       font-size: 9px;
       font-weight: 700;
       display: none;
@@ -591,7 +678,7 @@
        ===================================================================== */
     .main-content {
       flex: 1;
-      padding-top: 20px;
+      padding-top: 22px;
       padding-bottom: 24px;
     }
 
@@ -600,9 +687,15 @@
     }
     .tab-view.active {
       display: block;
+      animation: fadeTab 0.18s ease-out;
     }
 
-    /* KPI Strip (Used in Exports tab) */
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPI Strip (Used in Models, Exports & Tejidos tabs) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -619,26 +712,32 @@
     .kpi-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), var(--highlight-top);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      padding: 15px 17px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
     }
 
     .kpi-label {
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
     .kpi-value {
       font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--text-primary);
       margin-top: 4px;
     }
@@ -650,9 +749,9 @@
     }
 
     .kpi-icon-box {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-md);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-hairline);
       display: flex;
@@ -666,12 +765,13 @@
     .toolbar-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), var(--highlight-top);
       border-radius: var(--radius-lg);
-      padding: 12px;
-      margin-bottom: 16px;
+      padding: 13px 14px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .toolbar-top {
@@ -691,7 +791,7 @@
     .search-wrap {
       position: relative;
       flex: 1;
-      max-width: 440px;
+      max-width: 460px;
     }
 
     .search-icon {
@@ -736,11 +836,11 @@
     }
 
     .filter-pill {
-      height: 28px;
-      padding: 0 11px;
+      height: 29px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border-hairline);
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-input);
       color: var(--text-secondary);
       font-family: inherit;
       font-size: 12px;
@@ -756,9 +856,10 @@
     }
 
     .filter-pill.active {
-      background-color: var(--text-primary);
-      color: var(--bg-canvas);
-      border-color: var(--text-primary);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 2px 10px var(--accent-primary-glow);
       font-weight: 600;
     }
 
@@ -808,26 +909,65 @@
     }
 
     .model-card {
+      position: relative;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), var(--highlight-top);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+
+    .model-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 4;
+      background: var(--border-strong);
+    }
+
+    .model-card.status-in_house::before {
+      background: linear-gradient(90deg, var(--accent-emerald), #34D399);
+    }
+
+    .model-card.status-external::before {
+      background: linear-gradient(90deg, var(--accent-amber), #FBBF24);
+    }
+
+    .model-card.status-pending::before {
+      background: linear-gradient(90deg, var(--accent-red), #FB7185);
+    }
+
+    .model-card.status-completed::before {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-emerald));
     }
 
     .model-card:hover {
       border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover), var(--highlight-top);
     }
 
     .model-media {
       position: relative;
-      height: 176px;
-      background-color: var(--bg-canvas);
+      height: 184px;
+      background-color: #090C14;
       border-bottom: 1px solid var(--border-hairline);
       overflow: hidden;
       cursor: pointer;
+    }
+
+    .model-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 14, 0.35) 0%, transparent 38%, rgba(7, 9, 14, 0.55) 100%);
+      pointer-events: none;
     }
 
     .model-media img {
@@ -835,18 +975,19 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .model-card:hover .model-media img {
-      transform: scale(1.02);
+      transform: scale(1.035);
     }
 
     .media-overlay-top {
       position: absolute;
-      top: 10px;
+      top: 11px;
       left: 10px;
       right: 10px;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -859,45 +1000,238 @@
       align-items: center;
       gap: 6px;
       padding: 4px 9px;
-      border-radius: 6px;
-      background-color: rgba(9, 9, 11, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background-color: rgba(9, 12, 20, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 11px;
-      font-weight: 500;
-      color: var(--text-primary);
-      max-width: 75%;
+      font-weight: 600;
+      color: #F8FAFC;
+      max-width: 72%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .pcs-pill {
-      padding: 4px 8px;
-      border-radius: 6px;
-      background-color: rgba(9, 9, 11, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-hairline);
+      padding: 4px 9px;
+      border-radius: 7px;
+      background-color: rgba(9, 12, 20, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 11.5px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .media-overlay-bottom {
+      position: absolute;
+      bottom: 9px;
+      left: 10px;
+      right: 10px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .prix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background-color: rgba(6, 78, 59, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #A7F3D0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Colored Model Tags */
+    .model-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .model-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
       font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      line-height: 1.35;
+    }
+
+    .tag-swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag-swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .tag-swatch-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .tag-swatch-btn.selected {
+      border-color: #FAFAFA;
+      box-shadow: 0 0 0 2px var(--bg-canvas);
+      transform: scale(1.1);
+    }
+
+    /* Tejidos & Materials Calculator */
+    .tejido-model-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), var(--highlight-top);
+      border-radius: var(--radius-lg);
+      padding: 15px 17px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .tejido-model-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .materials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .material-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), var(--highlight-top);
+      border-radius: var(--radius-lg);
+      padding: 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .material-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mat-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mat-cat-tejido {
+      background-color: rgba(56, 189, 248, 0.14);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .mat-cat-vlieseline {
+      background-color: rgba(168, 85, 247, 0.14);
+      color: #C084FC;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .mat-cat-forro {
+      background-color: rgba(16, 185, 129, 0.14);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .mat-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .mat-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mat-stat-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .mat-stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .mat-stat-val {
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .mat-stat-sub {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
     }
 
     .custom-move-bar {
       position: absolute;
       bottom: 8px;
       right: 8px;
+      z-index: 3;
       display: flex;
       align-items: center;
       gap: 4px;
-      background-color: rgba(9, 9, 11, 0.9);
+      background-color: rgba(9, 12, 20, 0.92);
       border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 3px;
     }
 
     .model-body {
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -912,9 +1246,9 @@
     }
 
     .model-ref {
-      font-size: 14.5px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--text-primary);
       word-break: break-word;
     }
@@ -940,10 +1274,10 @@
     }
 
     .meta-box {
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
-      padding: 7px 9px;
+      padding: 7px 10px;
       min-width: 0;
     }
 
@@ -957,7 +1291,7 @@
 
     .meta-val {
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-primary);
       margin-top: 2px;
       overflow: hidden;
@@ -965,27 +1299,41 @@
       white-space: nowrap;
     }
 
-    /* Inline Assignment Selector */
+    /* Inline Assignment Selector & Viewer Read-Only Pill */
     .assign-label {
       display: block;
       font-size: 10.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .assign-select {
-      height: 32px;
+      height: 33px;
       font-size: 12px;
       padding: 4px 10px;
       background-color: var(--bg-elevated);
+    }
+
+    .assign-readonly {
+      height: 33px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
     /* Export Progress Bar */
     .progress-block {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .progress-top {
@@ -998,41 +1346,137 @@
 
     .progress-track {
       width: 100%;
-      height: 5px;
+      height: 6px;
       border-radius: 999px;
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-input);
       border: 1px solid var(--border-hairline);
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background-color: var(--text-primary);
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-blue));
       border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .progress-fill.complete {
-      background-color: var(--accent-emerald);
+      background: linear-gradient(90deg, var(--accent-emerald), #34D399);
     }
 
-    /* Note Snippet on Card */
-    .note-box {
-      margin-top: auto;
+    .progress-fill.sample {
+      background: linear-gradient(90deg, #0284C7, var(--accent-blue));
+    }
+
+    .reste-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background-color: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #F59E0B;
+    }
+
+    .reste-pill.done {
+      background-color: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: var(--accent-emerald);
+    }
+
+    /* Samples (Échantillons) Card Box */
+    .sample-box {
       padding: 8px 10px;
       border-radius: var(--radius-sm);
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sample-box.clickable {
+      cursor: pointer;
+    }
+
+    .sample-box.clickable:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--bg-hover);
+    }
+
+    .sample-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .balance-preview-bar {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Threaded Note / Comment Preview on Card */
+    .note-box {
+      margin-top: auto;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-hairline);
       font-size: 12px;
       color: var(--text-secondary);
       display: flex;
-      align-items: flex-start;
-      gap: 7px;
+      flex-direction: column;
+      gap: 4px;
       cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .note-box:hover {
-      border-color: var(--border-strong);
+      border-color: var(--accent-primary);
+      background-color: var(--bg-hover);
+    }
+
+    .note-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .note-author {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .note-count-pill {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
     }
 
     .note-text {
@@ -1041,6 +1485,42 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       line-height: 1.4;
+    }
+
+    /* Comment Thread List inside Modal */
+    .comment-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .comment-item {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .comment-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .comment-item-text {
+      font-size: 12.5px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.45;
     }
 
     /* =====================================================================
@@ -1070,11 +1550,13 @@
     .export-row {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), var(--highlight-top);
       border-radius: var(--radius-lg);
       padding: 13px 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transition: border-color 0.15s ease;
     }
 
     @media (min-width: 768px) {
@@ -1097,8 +1579,8 @@
     }
 
     .export-thumb {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: var(--radius-md);
       object-fit: cover;
       border: 1px solid var(--border-hairline);
@@ -1120,7 +1602,7 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       border: 1px solid var(--border-hairline);
       background-color: var(--bg-elevated);
       color: var(--text-secondary);
@@ -1128,26 +1610,33 @@
 
     .tag-pill.urgent {
       border-color: rgba(245, 158, 11, 0.4);
-      color: #FBBF24;
-      background-color: rgba(245, 158, 11, 0.1);
+      color: #F59E0B;
+      background-color: rgba(245, 158, 11, 0.12);
     }
 
     .tag-pill.overdue {
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #F87171;
-      background-color: rgba(239, 68, 68, 0.1);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #FB7185;
+      background-color: rgba(244, 63, 94, 0.12);
     }
 
     .tag-pill.done {
       border-color: rgba(16, 185, 129, 0.35);
-      color: #34D399;
-      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--accent-emerald);
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+
+    .tag-pill.sample {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent-blue);
+      background-color: rgba(56, 189, 248, 0.12);
     }
 
     /* Calendar */
     .calendar-shell {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), var(--highlight-top);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
@@ -1170,12 +1659,12 @@
     }
 
     .weekday-cell {
-      padding: 8px 4px;
+      padding: 9px 4px;
       text-align: center;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
@@ -1199,7 +1688,7 @@
 
     @media (min-width: 768px) {
       .cal-day {
-        min-height: 106px;
+        min-height: 108px;
         padding: 8px;
       }
     }
@@ -1219,12 +1708,12 @@
 
     .cal-day.selected {
       background-color: var(--bg-hover);
-      box-shadow: inset 0 0 0 1px var(--text-primary);
+      box-shadow: inset 0 0 0 1.5px var(--accent-primary);
     }
 
     .cal-day-num {
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
@@ -1235,15 +1724,16 @@
     }
 
     .cal-day.today .cal-day-num {
-      background-color: var(--text-primary);
-      color: var(--bg-canvas);
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
       font-weight: 700;
     }
 
     .cal-event-chip {
       font-size: 10.5px;
-      padding: 2px 5px;
-      border-radius: 4px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 5px;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
@@ -1254,7 +1744,8 @@
 
     .cal-event-chip.exported {
       border-color: rgba(16, 185, 129, 0.4);
-      color: #6EE7B7;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--accent-emerald);
     }
 
     /* =====================================================================
@@ -1264,8 +1755,8 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background-color: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
+      background-color: rgba(3, 6, 14, 0.76);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1282,16 +1773,16 @@
       max-height: 90vh;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), var(--highlight-top);
       border-radius: var(--radius-lg);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
-      animation: modalEnter 0.16s ease-out;
+      animation: modalEnter 0.16s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes modalEnter {
-      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -1306,7 +1797,8 @@
 
     .modal-title {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
     }
 
@@ -1321,7 +1813,7 @@
     .modal-footer {
       padding: 13px 18px;
       border-top: 1px solid var(--border-hairline);
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-elevated);
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -1343,7 +1835,7 @@
     .form-label {
       display: block;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 5px;
     }
@@ -1353,7 +1845,8 @@
       position: fixed;
       inset: 0;
       z-index: 55;
-      background-color: rgba(0, 0, 0, 0.72);
+      background-color: rgba(3, 6, 14, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
       justify-content: flex-end;
     }
@@ -1364,7 +1857,7 @@
 
     .drawer-panel {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       height: 100%;
       background-color: var(--bg-surface);
       border-left: 1px solid var(--border-strong);
@@ -1375,7 +1868,7 @@
     .notif-card {
       padding: 12px;
       border-radius: var(--radius-md);
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-hairline);
       display: flex;
       flex-direction: column;
@@ -1384,7 +1877,7 @@
 
     .notif-card.unread {
       border-color: var(--border-strong);
-      background-color: var(--bg-elevated);
+      background-color: var(--bg-hover);
     }
 
     /* Rule Setup Banner */
@@ -1393,8 +1886,8 @@
       margin-bottom: 16px;
       padding: 12px 16px;
       border-radius: var(--radius-lg);
-      background-color: rgba(239, 68, 68, 0.08);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background-color: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.35);
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -1406,7 +1899,7 @@
     }
 
     .code-block {
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-input);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       padding: 12px;
@@ -1425,92 +1918,32 @@
       text-align: center;
     }
 
-    /* Non-Intrusive Bottom Ad / Sponsor Slot */
-    .ad-banner-wrap {
-      margin-top: 24px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      padding: 8px 12px 10px;
-      display: flex;
-      flex-direction: column;
+    .admin-email-chip {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .ad-banner-header {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .ad-dismiss-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 14px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 2px 5px;
-      border-radius: 4px;
-    }
-
-    .ad-dismiss-btn:hover {
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
       background-color: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .ad-slot-inner {
-      width: 100%;
-      max-width: 728px;
-      min-height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: var(--radius-sm);
-    }
-
-    .ad-fallback-link {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 12px;
-    }
-
-    .ad-fallback-link:hover {
-      border-color: var(--border-strong);
+      font-size: 11.5px;
       color: var(--text-primary);
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 76px;
+      bottom: 78px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       z-index: 90;
       background-color: var(--text-primary);
       color: var(--bg-canvas);
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1626,17 +2059,35 @@
 
         <!-- Right Controls -->
         <div class="header-actions">
-          <div id="user-email-chip" class="user-chip" title="Signed-in account">
+          <div id="user-email-chip" class="user-chip" title="Signed-in account &amp; role">
             <svg class="icon icon-sm" viewBox="0 0 24 24">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
             <span id="user-email-text" class="user-chip-text mono">user@company.com</span>
+            <span id="user-role-badge" class="role-badge viewer">VIEWER</span>
           </div>
 
-          <button type="button" id="btn-sync-modal" class="btn sync-pill" title="Workspace &amp; Cloud Sync">
+          <button type="button" id="btn-sync-modal" class="btn sync-pill" title="Workspace &amp; Role Settings">
             <span id="sync-dot" class="status-dot dot-amber"></span>
             <span id="sync-label" class="sync-pill-text mono">Connecting...</span>
+          </button>
+
+          <button type="button" id="btn-theme-toggle" class="btn btn-icon" title="Switch Dark / Daylight Theme">
+            <svg id="theme-icon-sun" class="icon icon-sm hidden" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="theme-icon-moon" class="icon icon-sm" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
           </button>
 
           <button type="button" id="btn-open-notifs" class="btn btn-icon notif-btn" title="Operational Alerts">
@@ -1647,7 +2098,7 @@
             <span id="notif-badge" class="notif-badge tabular">0</span>
           </button>
 
-          <button type="button" id="btn-header-new-model" class="btn btn-primary">
+          <button type="button" id="btn-header-new-model" class="btn btn-primary admin-only">
             <svg class="icon icon-sm" viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1701,6 +2152,15 @@
             </svg>
             <span>Export Calendar</span>
           </button>
+
+          <button type="button" class="nav-tab" data-tab="tejidos">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span>Tejidos &amp; Consommation</span>
+          </button>
         </div>
       </div>
     </nav>
@@ -1724,6 +2184,69 @@
          VIEW 1: MODELS (HOME SCREEN)
          =================================================================== -->
     <section id="view-models" class="tab-view active">
+      <!-- Daily Production Overview Strip -->
+      <div id="models-kpi-strip" class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Active Models</div>
+            <div id="mdl-kpi-total-models" class="kpi-value tabular">0</div>
+            <div id="mdl-kpi-models-sub" class="kpi-sub">0 in-house &bull; 0 external</div>
+          </div>
+          <div class="kpi-icon-box" style="color: var(--accent-primary);">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Total Order Volume</div>
+            <div id="mdl-kpi-total-pcs" class="kpi-value tabular">0</div>
+            <div id="mdl-kpi-pcs-sub" class="kpi-sub">Production pieces</div>
+          </div>
+          <div class="kpi-icon-box">
+            <svg class="icon" viewBox="0 0 24 24">
+              <line x1="12" y1="20" x2="12" y2="10"></line>
+              <line x1="18" y1="20" x2="18" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="16"></line>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Total Exported</div>
+            <div id="mdl-kpi-exported-pcs" class="kpi-value tabular">0</div>
+            <div id="mdl-kpi-exported-sub" class="kpi-sub">0% dispatched</div>
+          </div>
+          <div class="kpi-icon-box" style="color: var(--accent-emerald);">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Remaining (Reste)</div>
+            <div id="mdl-kpi-reste-pcs" class="kpi-value tabular">0</div>
+            <div id="mdl-kpi-reste-sub" class="kpi-sub">Pieces left to ship</div>
+          </div>
+          <div class="kpi-icon-box" style="color: var(--accent-amber);">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+
       <!-- Toolbar: Search, Sort, Status Filter Pills -->
       <div class="toolbar-panel">
         <div class="toolbar-top">
@@ -1736,11 +2259,15 @@
               type="text"
               id="search-input"
               class="input-control search-input"
-              placeholder="Search by reference, pedido, corte, chain, company, or note..."
+              placeholder="Search by reference, pedido, corte, tag, chain, company, or comment..."
             />
           </div>
 
-          <div class="sort-group">
+          <div class="sort-group" style="flex-wrap: wrap;">
+            <select id="tag-filter-select" class="select-control sort-select" style="min-width: 145px;">
+              <option value="all">All Tags</option>
+            </select>
+
             <label for="sort-select" class="sort-label">
               <svg class="icon icon-sm" viewBox="0 0 24 24">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1763,6 +2290,7 @@
 
         <div class="filter-pills">
           <button type="button" class="filter-pill active" data-filter="all">All Models</button>
+          <button type="button" class="filter-pill" data-filter="remaining">Remaining (Reste)</button>
           <button type="button" class="filter-pill" data-filter="in_house">In-House Chains</button>
           <button type="button" class="filter-pill" data-filter="external">External Company</button>
           <button type="button" class="filter-pill" data-filter="pending">Pending</button>
@@ -1784,9 +2312,9 @@
           No garment models found
         </div>
         <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
-          Adjust your active filters or add a new production model to begin tracking.
+          Adjust your active filters or wait for an administrator to add production models.
         </div>
-        <button type="button" id="btn-empty-new-model" class="btn btn-primary">
+        <button type="button" id="btn-empty-new-model" class="btn btn-primary admin-only">
           <svg class="icon icon-sm" viewBox="0 0 24 24">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1864,12 +2392,18 @@
       <div class="section-header-bar">
         <div>
           <h2 style="font-size: 15px; font-weight: 600;">Export Forecasts (Prévisions)</h2>
-          <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Plan export dates and piece quantities. Syncs automatically with model progress and calendar.</p>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Planned export dates and piece quantities synchronized across models and calendar.</p>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
           <select id="export-model-filter" class="select-control" style="width: auto; min-width: 170px;">
             <option value="all">All Models</option>
+          </select>
+
+          <select id="export-type-filter" class="select-control" style="width: auto; min-width: 155px;">
+            <option value="all">All Types</option>
+            <option value="production">Production Only</option>
+            <option value="sample">Samples Only</option>
           </select>
 
           <select id="export-filter-select" class="select-control" style="width: auto; min-width: 165px;">
@@ -1879,7 +2413,7 @@
             <option value="urgent">Due Today / Overdue</option>
           </select>
 
-          <button type="button" id="btn-new-export" class="btn btn-primary">
+          <button type="button" id="btn-new-export" class="btn btn-primary admin-only">
             <svg class="icon icon-sm" viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1896,9 +2430,9 @@
       <div id="exports-empty" class="empty-state hidden">
         <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">No export forecasts found</div>
         <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
-          Schedule an export date and piece count to track upcoming shipments.
+          No export shipments match the active filter.
         </div>
-        <button type="button" id="btn-empty-new-export" class="btn btn-primary">Schedule Export</button>
+        <button type="button" id="btn-empty-new-export" class="btn btn-primary admin-only">Schedule Export</button>
       </div>
     </section>
 
@@ -1945,7 +2479,7 @@
             <div id="cal-day-title" style="font-size: 14px; font-weight: 600;">Selected Date</div>
             <div id="cal-day-sub" style="font-size: 12px; color: var(--text-muted);">0 exports scheduled</div>
           </div>
-          <button type="button" id="btn-cal-add-export" class="btn btn-primary btn-sm">
+          <button type="button" id="btn-cal-add-export" class="btn btn-primary btn-sm admin-only">
             <svg class="icon icon-sm" viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1957,14 +2491,109 @@
       </div>
     </section>
 
-    <!-- Non-Intrusive Bottom Ad / Sponsor Slot -->
-    <aside id="ad-banner-wrap" class="ad-banner-wrap hidden" aria-label="Sponsored">
-      <div class="ad-banner-header">
-        <span>Sponsored</span>
-        <button type="button" id="btn-dismiss-ad" class="ad-dismiss-btn" title="Hide banner">&times;</button>
+    <!-- ===================================================================
+         VIEW 4: TEJIDOS, VLIESELINE & FORRO CALCULATOR
+         =================================================================== -->
+    <section id="view-tejidos" class="tab-view">
+      <!-- Model X Selector & Quick Add Material Actions -->
+      <div class="tejido-model-bar">
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px;">
+          <label for="tejido-model-select" class="form-label" style="margin: 0;">Select Model (Modelo X) to Calculate Fabric &amp; Trims</label>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <select id="tejido-model-select" class="select-control" style="max-width: 360px; font-weight: 600;"></select>
+            <span id="tejido-model-meta" class="mono" style="font-size: 12px; color: var(--text-secondary);"></span>
+          </div>
+        </div>
+
+        <div class="admin-only" style="display: flex; flex-wrap: wrap; align-items: center; gap: 7px;">
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-add-material" data-category="tejido">
+            + Tejido
+          </button>
+          <button type="button" class="btn btn-sm" data-action="open-add-material" data-category="vlieseline">
+            + Vlieseline
+          </button>
+          <button type="button" class="btn btn-sm" data-action="open-add-material" data-category="forro">
+            + Forro
+          </button>
+        </div>
       </div>
-      <div id="ad-slot-inner" class="ad-slot-inner"></div>
-    </aside>
+
+      <!-- Overall Bottleneck KPIs for Selected Modelo X -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Fabric Readiness</div>
+            <div id="tej-kpi-verdict" class="kpi-value" style="font-size: 17px;">—</div>
+            <div id="tej-kpi-verdict-sub" class="kpi-sub">Select a model</div>
+          </div>
+          <div id="tej-kpi-verdict-icon" class="kpi-icon-box">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Max Pcs From Stock Now</div>
+            <div id="tej-kpi-pcs-now" class="kpi-value tabular">0</div>
+            <div id="tej-kpi-pcs-now-sub" class="kpi-sub">Bottleneck across materials</div>
+          </div>
+          <div class="kpi-icon-box">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Max Pcs With On-The-Way</div>
+            <div id="tej-kpi-pcs-total" class="kpi-value tabular">0</div>
+            <div id="tej-kpi-pcs-total-sub" class="kpi-sub">Including incoming meters</div>
+          </div>
+          <div class="kpi-icon-box" style="color: var(--accent-emerald);">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Net Metros Still Needed</div>
+            <div id="tej-kpi-missing" class="kpi-value tabular">0 m</div>
+            <div id="tej-kpi-missing-sub" class="kpi-sub">After stock + on-the-way</div>
+          </div>
+          <div class="kpi-icon-box" style="color: var(--accent-amber);">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materials Breakdown Grid (Tejido 1/2, Vlieseline 1/2, Forro 1/2) -->
+      <div id="tejidos-materials-grid" class="materials-grid"></div>
+
+      <!-- Empty Materials State -->
+      <div id="tejidos-empty" class="empty-state hidden">
+        <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">No Tejido, Vlieseline, or Forro configured for this model</div>
+        <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
+          Add one or more Tejido, Vlieseline, or Forro types with their consumption (m/pc), company stock, and incoming meters.
+        </div>
+        <div class="admin-only" style="display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-add-material" data-category="tejido">+ Add Tejido</button>
+          <button type="button" class="btn btn-sm" data-action="open-add-material" data-category="vlieseline">+ Add Vlieseline</button>
+          <button type="button" class="btn btn-sm" data-action="open-add-material" data-category="forro">+ Add Forro</button>
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -2000,6 +2629,15 @@
       <span>Calendar</span>
     </button>
 
+    <button type="button" class="mobile-nav-btn" data-tab="tejidos">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Tejidos</span>
+    </button>
+
     <button type="button" id="btn-mobile-notifs" class="mobile-nav-btn">
       <svg class="icon" viewBox="0 0 24 24">
         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -2010,7 +2648,7 @@
     </button>
   </nav>
 
-  <!-- ==================== MODAL 1: ADD / EDIT MODEL ==================== -->
+  <!-- ==================== MODAL 1: ADD / EDIT MODEL (ADMIN ONLY) ==================== -->
   <div id="modal-model" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -2051,8 +2689,8 @@
               <input type="text" id="model-ref" class="input-control mono" required placeholder="e.g. REF-8420-BLZ" />
             </div>
             <div>
-              <label for="model-pcs" class="form-label">Total Pieces (pcs) *</label>
-              <input type="number" id="model-pcs" class="input-control tabular" min="1" required placeholder="e.g. 1400" />
+              <label for="model-pcs" class="form-label">Production Pieces (pcs) *</label>
+              <input type="number" id="model-pcs" class="input-control tabular" min="1" required placeholder="e.g. 7000" />
             </div>
           </div>
 
@@ -2064,6 +2702,37 @@
             <div>
               <label for="model-corte" class="form-label">Corte *</label>
               <input type="text" id="model-corte" class="input-control mono" required placeholder="e.g. CORTE-41A" />
+            </div>
+          </div>
+
+          <div>
+            <label for="model-sample-pcs" class="form-label">Samples Target (Échantillons pcs — Optional)</label>
+            <input type="number" id="model-sample-pcs" class="input-control tabular" min="0" value="0" placeholder="e.g. 14" />
+          </div>
+
+          <!-- Confidential Model Prix (Visible only to Admin & ennali.style1@gmail.com) -->
+          <div id="model-prix-group">
+            <label for="model-prix" class="form-label">Model Prix (Confidential — Admin &amp; Authorized Only)</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="number" step="0.01" min="0" id="model-prix" class="input-control mono tabular" placeholder="e.g. 14.50" />
+              <select id="model-prix-currency" class="select-control mono" style="width: 96px; flex-shrink: 0;">
+                <option value="€">€ EUR</option>
+                <option value="MAD">MAD</option>
+                <option value="$">$ USD</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Colored Tags Builder -->
+          <div>
+            <label class="form-label">Noticeable Color Tags</label>
+            <div id="model-modal-tags-list" class="model-tags-row" style="margin-bottom: 8px;"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-hairline);">
+              <div id="model-tag-swatches" class="tag-swatch-grid"></div>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="model-new-tag-input" class="input-control" placeholder="Tag text (e.g. URGENT, VIP, SAMPLE)..." />
+                <button type="button" id="btn-model-add-tag" class="btn btn-sm" style="height: 36px; padding: 0 12px;">Add Tag</button>
+              </div>
             </div>
           </div>
 
@@ -2096,7 +2765,7 @@
           </div>
 
           <div>
-            <label for="model-note" class="form-label">Production Note</label>
+            <label for="model-note" class="form-label">Initial Production Note (Optional)</label>
             <textarea id="model-note" class="textarea-control" placeholder="Fabric remarks, trim availability, quality checkpoints..."></textarea>
           </div>
         </div>
@@ -2109,32 +2778,47 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: QUICK NOTE ==================== -->
+  <!-- ==================== MODAL 2: THREADED NOTES & COMMENTS (ALL USERS) ==================== -->
   <div id="modal-note" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-dialog" style="max-width: 440px;">
+    <div class="modal-dialog" style="max-width: 500px;">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title">Production Note</h3>
+          <h3 class="modal-title">Production Notes &amp; Comments</h3>
           <div id="note-modal-sub" class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">REF</div>
         </div>
         <button type="button" class="btn btn-icon-sm" data-close-modal="modal-note">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <form id="form-note">
-        <div class="modal-body">
+
+      <div class="modal-body">
+        <!-- Chronological Comment Thread -->
+        <div id="note-comments-list" class="comment-thread"></div>
+
+        <!-- Add New Comment Form (Available to both Admin & Viewer) -->
+        <form id="form-note" style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border-hairline); padding-top: 12px;">
           <input type="hidden" id="note-model-id" />
-          <textarea id="note-textarea" class="textarea-control" style="min-height: 120px;" placeholder="Enter production notes, quality instructions, or line updates..."></textarea>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-close-modal="modal-note">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Note</button>
-        </div>
-      </form>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+            <span>Add a note or comment</span>
+            <span id="note-posting-as" class="mono">user@company.com</span>
+          </div>
+          <textarea
+            id="note-textarea"
+            class="textarea-control"
+            style="min-height: 76px;"
+            required
+            placeholder="Write a comment, production update, or question..."
+          ></textarea>
+          <div style="display: flex; justify-content: flex-end; gap: 8px;">
+            <button type="button" class="btn" data-close-modal="modal-note">Close</button>
+            <button type="submit" class="btn btn-primary">Post Comment</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: EXPORT FORECAST ==================== -->
+  <!-- ==================== MODAL 3: EXPORT FORECAST (ADMIN ONLY) ==================== -->
   <div id="modal-export" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-dialog" style="max-width: 460px;">
       <div class="modal-header">
@@ -2147,9 +2831,25 @@
         <div class="modal-body">
           <input type="hidden" id="export-id" />
 
-          <div>
-            <label for="export-model-id" class="form-label">Select Model *</label>
-            <select id="export-model-id" class="select-control" required></select>
+          <div class="form-grid-2">
+            <div>
+              <label for="export-model-id" class="form-label">Select Model *</label>
+              <select id="export-model-id" class="select-control" required></select>
+            </div>
+            <div>
+              <label for="export-type" class="form-label">Shipment Type *</label>
+              <select id="export-type" class="select-control">
+                <option value="production">Production Export</option>
+                <option value="sample">Sample (Échantillon)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="export-balance-bar" class="balance-preview-bar">
+            <span id="export-balance-text">Remaining: 0 pcs</span>
+            <button type="button" id="btn-export-fill-remaining" class="btn btn-sm" style="height: 26px; font-size: 11px;">
+              Fill Remaining
+            </button>
           </div>
 
           <div class="form-grid-2">
@@ -2202,11 +2902,11 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: WORKSPACE & FIREBASE SYNC ==================== -->
+  <!-- ==================== MODAL 5: WORKSPACE, ROLES & FIREBASE SYNC ==================== -->
   <div id="modal-sync" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-dialog" style="max-width: 520px;">
       <div class="modal-header">
-        <h3 class="modal-title">Live Cloud Sync &amp; Workspace</h3>
+        <h3 class="modal-title">Workspace &amp; Access Permissions</h3>
         <button type="button" class="btn btn-icon-sm" data-close-modal="modal-sync">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
@@ -2214,6 +2914,35 @@
       <div class="modal-body">
         <div id="sync-status-box" style="padding: 12px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); font-size: 12.5px; color: var(--text-secondary);">
           Connected to Firebase project <strong class="mono" style="color: var(--text-primary);">modelflow-89aab</strong>.
+        </div>
+
+        <!-- Role Summary -->
+        <div style="padding: 12px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-weight: 600; color: var(--text-primary);">Your Current Access Level</span>
+            <span id="modal-role-pill" class="role-badge viewer">VIEWER</span>
+          </div>
+          <div>
+            <strong>Admin:</strong> Add, edit &amp; delete models, assign chains/companies, set or remove export dates, and post comments.
+          </div>
+          <div>
+            <strong>Viewer:</strong> View models, export dates &amp; calendar, and post comments tagged with their email.
+          </div>
+        </div>
+
+        <!-- Admin Emails Management (Visible only to real Admins) -->
+        <div id="admin-manage-section" class="hidden" style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <label class="form-label" style="margin: 0;">Admin Email Accounts</label>
+            <button type="button" id="btn-toggle-viewer-preview" class="btn btn-sm" style="height: 26px; font-size: 11px;">
+              Preview as Viewer
+            </button>
+          </div>
+          <div id="admin-emails-list" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+          <div style="display: flex; gap: 8px;">
+            <input type="email" id="new-admin-email-input" class="input-control mono" placeholder="Add another admin email..." />
+            <button type="button" id="btn-add-admin-email" class="btn btn-primary">Add Admin</button>
+          </div>
         </div>
 
         <div>
@@ -2229,7 +2958,7 @@
 
         <div>
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span class="form-label" style="margin: 0;">Permanent Authenticated Firestore Rule</span>
+            <span class="form-label" style="margin: 0;">Authenticated Firestore Security Rule</span>
             <button type="button" id="btn-copy-rule" class="btn btn-sm" style="height: 26px; font-size: 11px;">
               Copy Rule
             </button>
@@ -2270,6 +2999,174 @@ service cloud.firestore {
     </div>
   </div>
 
+  <!-- ==================== MODAL 7: QUICK COLORED TAGS EDITOR (ADMIN ONLY) ==================== -->
+  <div id="modal-tags" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Model Color Tags</h3>
+          <div id="tags-modal-sub" class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">REF</div>
+        </div>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-tags">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tags-model-id" />
+        <div>
+          <div class="form-label">Active Tags (Click &times; to remove)</div>
+          <div id="quick-tags-active-list" class="model-tags-row" style="min-height: 28px;"></div>
+        </div>
+
+        <div>
+          <div class="form-label">Select Tag Color</div>
+          <div id="quick-tag-swatches" class="tag-swatch-grid"></div>
+        </div>
+
+        <form id="form-quick-tag" style="display: flex; gap: 8px;">
+          <input type="text" id="quick-tag-input" class="input-control" required placeholder="e.g. URGENT, EXPORT PRIORITY, TISSU MANQUANT..." />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modal-tags">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 8: ADD / EDIT TEJIDO, VLIESELINE OR FORRO (ADMIN ONLY) ==================== -->
+  <div id="modal-material" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="modal-material-title" class="modal-title">Add Material (Tejido / Vlieseline / Forro)</h3>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-material">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="form-material">
+        <div class="modal-body">
+          <input type="hidden" id="material-id" />
+
+          <div class="form-grid-2">
+            <div>
+              <label for="material-category" class="form-label">Material Type *</label>
+              <select id="material-category" class="select-control" required>
+                <option value="tejido">Tejido (Fabric)</option>
+                <option value="vlieseline">Vlieseline (Interlining)</option>
+                <option value="forro">Forro (Lining)</option>
+              </select>
+            </div>
+            <div>
+              <label for="material-name" class="form-label">Reference / Type Name *</label>
+              <input type="text" id="material-name" class="input-control" required placeholder="e.g. Tejido 1 — Wool Navy" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="material-consum" class="form-label">Consommation (m / pc) *</label>
+              <input type="number" step="0.001" min="0.001" id="material-consum" class="input-control mono tabular" required placeholder="e.g. 1.45" />
+            </div>
+            <div>
+              <label for="material-stock" class="form-label">Metros in Company (Stock) *</label>
+              <input type="number" step="0.01" min="0" id="material-stock" class="input-control mono tabular" required placeholder="e.g. 1500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="material-ontheway" class="form-label">Metros on the Way (En Route / Ordered)</label>
+            <input type="number" step="0.01" min="0" id="material-ontheway" class="input-control mono tabular" value="0" placeholder="e.g. 600" />
+          </div>
+
+          <div>
+            <label for="material-note" class="form-label">Supplier / Arrival Note (Optional)</label>
+            <input type="text" id="material-note" class="input-control" placeholder="e.g. Arriving Friday from supplier..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="modal-material">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Material</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 9: SAMPLES (ÉCHANTILLONS) DISPATCH & SCHEDULE ==================== -->
+  <div id="modal-samples" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Samples (Échantillons) Dispatch &amp; Schedule</h3>
+          <div id="samples-modal-sub" class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">REF</div>
+        </div>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="modal-samples">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="samples-model-id" />
+
+        <!-- Target Samples Configuration (Admin can adjust total sample pcs inline) -->
+        <div class="balance-preview-bar">
+          <div id="samples-summary-stats" style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px;"></div>
+          <div class="admin-only" style="display: flex; align-items: center; gap: 6px;">
+            <label for="samples-target-input" style="font-size: 11px; color: var(--text-muted);">Target:</label>
+            <input type="number" id="samples-target-input" class="input-control mono tabular" min="0" style="width: 78px; height: 30px; padding: 4px 8px;" />
+            <button type="button" id="btn-save-samples-target" class="btn btn-sm">Update</button>
+          </div>
+        </div>
+
+        <!-- Split / Full Sample Dispatch Form (Admin Only) -->
+        <form id="form-sample-dispatch" class="admin-only" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-hairline);">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 12px; font-weight: 600; color: var(--text-primary);">Send or Schedule Samples</span>
+            <button type="button" id="btn-sample-fill-all" class="btn btn-sm" style="height: 25px; font-size: 11px;">All Remaining</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="sample-dispatch-pcs" class="form-label">Sample Pieces *</label>
+              <input type="number" id="sample-dispatch-pcs" class="input-control mono tabular" min="1" required placeholder="e.g. 4" />
+            </div>
+            <div>
+              <label for="sample-dispatch-date" class="form-label">Date *</label>
+              <input type="date" id="sample-dispatch-date" class="input-control" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="sample-dispatch-status" class="form-label">Delivery Status</label>
+              <select id="sample-dispatch-status" class="select-control">
+                <option value="exported">Sent Now (Exported)</option>
+                <option value="planned">Schedule / Planned (Tomorrow / Later)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sample-dispatch-note" class="form-label">Courier / Note (Optional)</label>
+              <input type="text" id="sample-dispatch-note" class="input-control" placeholder="e.g. DHL — 1st lot 4 pcs" />
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm">Add Sample Shipment</button>
+          </div>
+        </form>
+
+        <!-- Sample Shipments List -->
+        <div>
+          <div class="form-label">Sample Shipments History &amp; Schedule</div>
+          <div id="samples-shipments-list" class="exports-list" style="max-height: 240px; overflow-y: auto;"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modal-samples">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== SLIDE-OVER NOTIFICATION DRAWER ==================== -->
   <div id="drawer-notifs" class="drawer-backdrop" role="dialog" aria-modal="true">
     <div class="drawer-panel">
@@ -2296,7 +3193,7 @@ service cloud.firestore {
   </div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC, FIREBASE AUTH & CLOUD FIRESTORE (v11.10.0)
+       APPLICATION LOGIC, FIREBASE AUTH, ROLE CONTROL & CLOUD FIRESTORE
        ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -2320,7 +3217,7 @@ service cloud.firestore {
       writeBatch
     } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-    // 1. Permanent Firebase Config & Auth Initialization
+    // 1. Permanent Firebase Config & Admin Role Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyAqQHLAljkhKUDlEXkSrjFv0sl604yoPWA",
       authDomain: "modelflow-89aab.firebaseapp.com",
@@ -2330,20 +3227,27 @@ service cloud.firestore {
       appId: "1:156597428732:web:2b009da1991896ab175279"
     };
 
+    // Optional hardcoded Admin email list (lowercase).
+    // Note: The first account to initialize the workspace is also registered automatically as Admin in Firestore,
+    // and Admins can add/remove additional Admin emails inside the Workspace & Access Permissions modal.
+    const HARDCODED_ADMIN_EMAILS = [];
+
+    // Emails allowed to view confidential Model Prix (in addition to all Admins)
+    const PRICE_ALLOWED_EMAILS = ["ennali.style1@gmail.com"];
+
+    // Executive high-contrast tag color presets
+    const TAG_COLOR_PRESETS = [
+      { id: "red", name: "Red", hex: "#EF4444", bg: "rgba(239, 68, 68, 0.16)", border: "rgba(239, 68, 68, 0.45)", text: "#FCA5A5" },
+      { id: "amber", name: "Amber", hex: "#F59E0B", bg: "rgba(245, 158, 11, 0.16)", border: "rgba(245, 158, 11, 0.45)", text: "#FCD34D" },
+      { id: "emerald", name: "Emerald", hex: "#10B981", bg: "rgba(16, 185, 129, 0.16)", border: "rgba(16, 185, 129, 0.45)", text: "#6EE7B7" },
+      { id: "blue", name: "Blue", hex: "#3B82F6", bg: "rgba(59, 130, 246, 0.16)", border: "rgba(59, 130, 246, 0.45)", text: "#93C5FD" },
+      { id: "purple", name: "Purple", hex: "#A855F7", bg: "rgba(168, 85, 247, 0.16)", border: "rgba(168, 85, 247, 0.45)", text: "#D8B4FE" },
+      { id: "cyan", name: "Cyan", hex: "#06B6D4", bg: "rgba(6, 182, 212, 0.16)", border: "rgba(6, 182, 212, 0.45)", text: "#67E8F9" },
+      { id: "pink", name: "Pink", hex: "#EC4899", bg: "rgba(236, 72, 153, 0.16)", border: "rgba(236, 72, 153, 0.45)", text: "#F9A8D4" }
+    ];
+
     const WORKSPACE_KEY = "modelflow_workspace_id";
     const READ_NOTIFS_KEY = "modelflow_read_notifs_v2";
-
-    // Non-Intrusive Ad / Sponsor Configuration
-    // Set enabled: true and paste your ad network banner code (e.g., Adsterra 728x90 or 320x50)
-    const AD_CONFIG = {
-      enabled: false,
-      htmlSnippet: "",
-      sponsorCard: {
-        title: "Partner Space",
-        subtitle: "Reserved for textile & logistics partners.",
-        url: ""
-      }
-    };
 
     function resolveWorkspaceId() {
       const stored = (localStorage.getItem(WORKSPACE_KEY) || "").trim();
@@ -2359,6 +3263,7 @@ service cloud.firestore {
 
     let unsubModels = null;
     let unsubExports = null;
+    let unsubMeta = null;
 
     setPersistence(auth, browserLocalPersistence).catch((err) => {
       console.error("Persistence error:", err);
@@ -2367,20 +3272,133 @@ service cloud.firestore {
     // 2. Application State
     const state = {
       user: null,
+      adminEmails: [],
+      previewAsViewer: false,
       models: [],
       exports: [],
       readNotifs: JSON.parse(localStorage.getItem(READ_NOTIFS_KEY) || "[]"),
       tab: "models",
       search: "",
       statusFilter: "all",
+      tagFilter: "all",
       sortBy: "newest",
       exportFilter: "all",
       exportModelFilter: "all",
+      exportTypeFilter: "all",
+      selectedTejidoModelId: null,
       calendarDate: new Date(),
       selectedDay: null,
       tempImage: "",
+      tempModelTags: [],
+      selectedTagColor: "red",
+      quickTagColor: "red",
+      activeNoteModelId: null,
+      activeSampleModelId: null,
       confirmFn: null
     };
+
+    // Role Check Helpers
+    function isRealAdmin() {
+      if (!state.user || !state.user.email) return false;
+      const email = state.user.email.trim().toLowerCase();
+      if (HARDCODED_ADMIN_EMAILS.map((e) => e.trim().toLowerCase()).includes(email)) return true;
+      return state.adminEmails.map((e) => String(e).trim().toLowerCase()).includes(email);
+    }
+
+    function isAdmin() {
+      return isRealAdmin() && !state.previewAsViewer;
+    }
+
+    function isEmailAdmin(email) {
+      if (!email) return false;
+      const clean = String(email).trim().toLowerCase();
+      if (HARDCODED_ADMIN_EMAILS.map((e) => e.trim().toLowerCase()).includes(clean)) return true;
+      return state.adminEmails.map((e) => String(e).trim().toLowerCase()).includes(clean);
+    }
+
+    function canSeePrice() {
+      if (!state.user || !state.user.email) return false;
+      if (isAdmin()) return true;
+      const email = state.user.email.trim().toLowerCase();
+      return PRICE_ALLOWED_EMAILS.map((e) => e.trim().toLowerCase()).includes(email);
+    }
+
+    function getTagStyle(colorId) {
+      return TAG_COLOR_PRESETS.find((c) => c.id === colorId) || TAG_COLOR_PRESETS[0];
+    }
+
+    function renderTagChipHTML(tag, removable = false, index = 0) {
+      const style = getTagStyle(tag.color);
+      return `
+        <span class="model-tag-chip" style="background-color: ${style.bg}; border-color: ${style.border}; color: ${style.text};">
+          <span class="status-dot" style="background-color: ${style.hex}; width: 6px; height: 6px;"></span>
+          <span>${esc(tag.label)}</span>
+          ${
+            removable
+              ? `<button type="button" data-remove-tag-idx="${index}" style="background:none;border:none;color:inherit;cursor:pointer;font-size:13px;line-height:1;padding-left:2px;" title="Remove tag">&times;</button>`
+              : ""
+          }
+        </span>
+      `;
+    }
+
+    function updateRoleUI() {
+      const admin = isAdmin();
+      const realAdmin = isRealAdmin();
+
+      document.querySelectorAll(".admin-only").forEach((el) => {
+        el.classList.toggle("hidden", !admin);
+      });
+
+      const headerBadge = document.getElementById("user-role-badge");
+      if (headerBadge) {
+        headerBadge.textContent = admin ? "ADMIN" : "VIEWER";
+        headerBadge.className = "role-badge " + (admin ? "admin" : "viewer");
+      }
+
+      const modalBadge = document.getElementById("modal-role-pill");
+      if (modalBadge) {
+        modalBadge.textContent = admin ? "ADMIN" : "VIEWER";
+        modalBadge.className = "role-badge " + (admin ? "admin" : "viewer");
+      }
+
+      const adminSection = document.getElementById("admin-manage-section");
+      if (adminSection) {
+        adminSection.classList.toggle("hidden", !realAdmin);
+        adminSection.style.display = realAdmin ? "flex" : "none";
+      }
+
+      const previewBtn = document.getElementById("btn-toggle-viewer-preview");
+      if (previewBtn) {
+        previewBtn.textContent = state.previewAsViewer ? "Exit Viewer Preview" : "Preview as Viewer";
+      }
+
+      const adminListEl = document.getElementById("admin-emails-list");
+      if (adminListEl && realAdmin) {
+        const allAdmins = Array.from(
+          new Set([
+            ...HARDCODED_ADMIN_EMAILS.map((e) => e.trim().toLowerCase()),
+            ...state.adminEmails.map((e) => String(e).trim().toLowerCase())
+          ])
+        ).filter(Boolean);
+
+        adminListEl.innerHTML = allAdmins
+          .map((em) => {
+            const canRemove = allAdmins.length > 1 && !HARDCODED_ADMIN_EMAILS.includes(em);
+            return `
+              <span class="admin-email-chip mono">
+                <span>${esc(em)}</span>
+                ${
+                  canRemove
+                    ? `<button type="button" data-action="remove-admin-email" data-email="${esc(em)}" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;line-height:1;" title="Remove Admin">&times;</button>`
+                    : ""
+                }
+              </span>
+            `;
+          })
+          .join("");
+      }
+    }
 
     // 3. Utility Helpers & Garment Placeholder Generator
     function esc(str) {
@@ -2394,6 +3412,13 @@ service cloud.firestore {
 
     function fmtNum(n) {
       return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function fmtMeters(n) {
+      return Number(n || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
     }
 
     function isoDate(d = new Date()) {
@@ -2414,6 +3439,14 @@ service cloud.firestore {
       const [y, m, d] = isoStr.split("-").map(Number);
       const dt = new Date(y, (m || 1) - 1, d || 1);
       return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function fmtCommentTime(ts) {
+      if (!ts) return "";
+      const dt = new Date(ts);
+      const datePart = dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+      const timePart = dt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      return `${datePart}, ${timePart}`;
     }
 
     function uid(prefix = "id") {
@@ -2550,6 +3583,10 @@ service cloud.firestore {
         unsubExports();
         unsubExports = null;
       }
+      if (typeof unsubMeta === "function") {
+        unsubMeta();
+        unsubMeta = null;
+      }
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -2559,53 +3596,27 @@ service cloud.firestore {
       const emailText = document.getElementById("user-email-text");
 
       state.user = user || null;
+      state.previewAsViewer = false;
 
       if (user) {
         if (emailText) emailText.textContent = user.email || "Authorized User";
         if (gate) gate.classList.add("hidden");
         if (splash) splash.classList.add("hidden");
         if (loginCard) loginCard.classList.add("hidden");
-        initAdSlot();
+        updateRoleUI();
         initFirestoreSync();
       } else {
         stopFirestoreListeners();
-        const adWrap = document.getElementById("ad-banner-wrap");
-        if (adWrap) adWrap.classList.add("hidden");
         state.models = [];
         state.exports = [];
+        state.adminEmails = [];
+        updateRoleUI();
         renderAll();
         if (splash) splash.classList.add("hidden");
         if (loginCard) loginCard.classList.remove("hidden");
         if (gate) gate.classList.remove("hidden");
       }
     });
-
-    function initAdSlot() {
-      const wrap = document.getElementById("ad-banner-wrap");
-      const inner = document.getElementById("ad-slot-inner");
-      if (!wrap || !inner) return;
-
-      if (!AD_CONFIG.enabled || sessionStorage.getItem("modelflow_ad_dismissed") === "1") {
-        wrap.classList.add("hidden");
-        return;
-      }
-
-      inner.innerHTML = "";
-      if (AD_CONFIG.htmlSnippet && AD_CONFIG.htmlSnippet.trim()) {
-        const fragment = document.createRange().createContextualFragment(AD_CONFIG.htmlSnippet);
-        inner.appendChild(fragment);
-      } else if (AD_CONFIG.sponsorCard && AD_CONFIG.sponsorCard.title) {
-        const href = AD_CONFIG.sponsorCard.url || "#";
-        inner.innerHTML = `
-          <a class="ad-fallback-link" href="${esc(href)}" ${AD_CONFIG.sponsorCard.url ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="return false;"'}>
-            <span><strong style="color: var(--text-primary);">${esc(AD_CONFIG.sponsorCard.title)}</strong> &mdash; ${esc(AD_CONFIG.sponsorCard.subtitle)}</span>
-            <span class="tag-pill">Info</span>
-          </a>
-        `;
-      }
-
-      wrap.classList.remove("hidden");
-    }
 
     // 5. Cloud Firestore Helpers & One-Time Starter Seeding
     function modelsCol() {
@@ -2622,22 +3633,79 @@ service cloud.firestore {
 
     async function seedStarterDataIfNew() {
       const cfgSnap = await getDoc(metaDoc());
-      if (cfgSnap.exists() && cfgSnap.data()?.initialized) {
-        return;
+      const currentEmail = (state.user?.email || "").trim().toLowerCase();
+
+      if (cfgSnap.exists()) {
+        const data = cfgSnap.data() || {};
+        if (Array.isArray(data.admins) && data.admins.length > 0) {
+          state.adminEmails = data.admins;
+        } else if (currentEmail) {
+          // Upgrade existing workspace config so the first signed-in owner becomes Admin
+          state.adminEmails = [currentEmail];
+          await setDoc(metaDoc(), { admins: [currentEmail] }, { merge: true });
+        }
+        if (data.initialized) return;
       }
 
       const now = Date.now();
+      const initialAdmins = currentEmail ? [currentEmail] : [];
+      state.adminEmails = initialAdmins;
+
       const starterModels = [
         {
           id: "mdl_starter_1",
           reference: "REF-8410-BLZ",
           pedido: "PED-2026-104",
           corte: "CORTE-11A",
-          pcs: 1400,
+          pcs: 7000,
+          samplePcs: 14,
+          prix: 18.5,
+          prixCurrency: "€",
+          tags: [
+            { label: "URGENT EXPORT", color: "red" },
+            { label: "LINE 1", color: "emerald" }
+          ],
+          materials: [
+            {
+              id: "mat_st_1",
+              category: "tejido",
+              name: "Tejido 1 — Wool Twill Navy",
+              consum: 1.45,
+              stockMeters: 1500,
+              onTheWayMeters: 650,
+              note: "650 m arriving Thursday"
+            },
+            {
+              id: "mat_st_2",
+              category: "vlieseline",
+              name: "Vlieseline 1 — Collar Fusible",
+              consum: 0.35,
+              stockMeters: 520,
+              onTheWayMeters: 0,
+              note: "Full stock in warehouse"
+            },
+            {
+              id: "mat_st_3",
+              category: "forro",
+              name: "Forro 1 — Satin Acetate",
+              consum: 1.15,
+              stockMeters: 1700,
+              onTheWayMeters: 0,
+              note: ""
+            }
+          ],
           status: "in_house",
           chain: "Chaîne 1",
           company: "",
           note: "Collar interfacing approved. Final pressing running on Line 1.",
+          comments: [
+            {
+              id: "cmt_starter_1",
+              authorEmail: currentEmail || "production@modelflow.app",
+              text: "Collar interfacing approved. Final pressing running on Line 1.",
+              createdAt: now
+            }
+          ],
           image: createGarmentPlaceholder("REF-8410-BLZ", "jacket"),
           customOrder: 0,
           createdAt: now
@@ -2648,10 +3716,32 @@ service cloud.firestore {
           pedido: "PED-2026-098",
           corte: "CORTE-08B",
           pcs: 2200,
+          prix: 12.0,
+          prixCurrency: "€",
+          tags: [{ label: "PARTIAL DISPATCH", color: "blue" }],
+          materials: [
+            {
+              id: "mat_st_4",
+              category: "tejido",
+              name: "Tejido 1 — Gabardine Stretch",
+              consum: 1.2,
+              stockMeters: 2700,
+              onTheWayMeters: 0,
+              note: "100% available"
+            }
+          ],
           status: "in_house",
           chain: "Chaîne 3",
           company: "",
           note: "First partial lot of 600 pcs dispatched; second lot ready for inspection.",
+          comments: [
+            {
+              id: "cmt_starter_2",
+              authorEmail: currentEmail || "production@modelflow.app",
+              text: "First partial lot of 600 pcs dispatched; second lot ready for inspection.",
+              createdAt: now - 3600000
+            }
+          ],
           image: createGarmentPlaceholder("REF-7295-TRS", "trousers"),
           customOrder: 1,
           createdAt: now - 3600000
@@ -2662,10 +3752,22 @@ service cloud.firestore {
           pedido: "PED-2026-112",
           corte: "CORTE-19C",
           pcs: 1850,
+          prix: 15.8,
+          prixCurrency: "€",
+          tags: [{ label: "EXTERNAL QC", color: "amber" }],
+          materials: [],
           status: "external",
           chain: "",
           company: "Confection Atlas SARL",
           note: "Subcontracted sewing & enzymatic wash. QC audit scheduled Thursday.",
+          comments: [
+            {
+              id: "cmt_starter_3",
+              authorEmail: currentEmail || "production@modelflow.app",
+              text: "Subcontracted sewing & enzymatic wash. QC audit scheduled Thursday.",
+              createdAt: now - 7200000
+            }
+          ],
           image: createGarmentPlaceholder("REF-9104-DNM", "jacket"),
           customOrder: 2,
           createdAt: now - 7200000
@@ -2676,10 +3778,22 @@ service cloud.firestore {
           pedido: "PED-2026-119",
           corte: "CORTE-22A",
           pcs: 950,
+          prix: 9.75,
+          prixCurrency: "€",
+          tags: [{ label: "WAITING BUTTONS", color: "purple" }],
+          materials: [],
           status: "pending",
           chain: "",
           company: "",
           note: "Cut bundles staged in warehouse; awaiting mother-of-pearl buttons.",
+          comments: [
+            {
+              id: "cmt_starter_4",
+              authorEmail: currentEmail || "production@modelflow.app",
+              text: "Cut bundles staged in warehouse; awaiting mother-of-pearl buttons.",
+              createdAt: now - 10800000
+            }
+          ],
           image: createGarmentPlaceholder("REF-6632-POP", "shirt"),
           customOrder: 3,
           createdAt: now - 10800000
@@ -2690,22 +3804,43 @@ service cloud.firestore {
         {
           id: "exp_starter_1",
           modelId: "mdl_starter_1",
-          date: addDaysISO(2),
-          pcs: 700,
-          status: "planned",
-          note: "Partial Dispatch — Central Warehouse"
+          type: "production",
+          date: addDaysISO(-1),
+          pcs: 5000,
+          status: "exported",
+          note: "1st Partial Dispatch — 5,000 pcs shipped (2,000 pcs remaining)"
         },
         {
           id: "exp_starter_2",
           modelId: "mdl_starter_1",
-          date: addDaysISO(6),
-          pcs: 700,
+          type: "production",
+          date: addDaysISO(5),
+          pcs: 2000,
           status: "planned",
-          note: "Balance Lot"
+          note: "Balance Lot — Remaining 2,000 pcs"
+        },
+        {
+          id: "exp_starter_s1",
+          modelId: "mdl_starter_1",
+          type: "sample",
+          date: addDaysISO(0),
+          pcs: 4,
+          status: "exported",
+          note: "Samples batch 1 (4 pcs sent today)"
+        },
+        {
+          id: "exp_starter_s2",
+          modelId: "mdl_starter_1",
+          type: "sample",
+          date: addDaysISO(1),
+          pcs: 10,
+          status: "planned",
+          note: "Samples batch 2 (remaining 10 pcs tomorrow)"
         },
         {
           id: "exp_starter_3",
           modelId: "mdl_starter_2",
+          type: "production",
           date: addDaysISO(-2),
           pcs: 600,
           status: "exported",
@@ -2714,6 +3849,7 @@ service cloud.firestore {
         {
           id: "exp_starter_4",
           modelId: "mdl_starter_2",
+          type: "production",
           date: addDaysISO(0),
           pcs: 1000,
           status: "planned",
@@ -2730,7 +3866,7 @@ service cloud.firestore {
         const { id, ...payload } = ex;
         batch.set(doc(db, "workspaces", workspaceId, "exports", id), payload);
       });
-      batch.set(metaDoc(), { initialized: true, createdAt: now });
+      batch.set(metaDoc(), { initialized: true, admins: initialAdmins, createdAt: now }, { merge: true });
       await batch.commit();
     }
 
@@ -2765,6 +3901,17 @@ service cloud.firestore {
         }
       }
 
+      unsubMeta = onSnapshot(metaDoc(), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data() || {};
+          if (Array.isArray(data.admins)) {
+            state.adminEmails = data.admins;
+          }
+        }
+        updateRoleUI();
+        renderAll();
+      });
+
       unsubModels = onSnapshot(
         modelsCol(),
         (snap) => {
@@ -2773,9 +3920,12 @@ service cloud.firestore {
           setSyncUI(
             "live",
             `Live Sync • ${workspaceId}`,
-            `Connected to Firebase project "modelflow-89aab" on workspace "${workspaceId}". All edits sync in real time across PC and Android.`
+            `Connected to Firebase project "modelflow-89aab" on workspace "${workspaceId}". All edits and comments sync in real time across PC and Android.`
           );
           renderAll();
+          if (state.activeNoteModelId && document.getElementById("modal-note")?.classList.contains("open")) {
+            renderNoteCommentsThread(state.activeNoteModelId);
+          }
         },
         (err) => {
           if (err && err.code === "permission-denied") {
@@ -2797,6 +3947,9 @@ service cloud.firestore {
         (snap) => {
           state.exports = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           renderAll();
+          if (state.activeSampleModelId && document.getElementById("modal-samples")?.classList.contains("open")) {
+            renderSamplesModalContent(state.activeSampleModelId);
+          }
         },
         (err) => {
           console.error("Exports snapshot error:", err);
@@ -2805,25 +3958,87 @@ service cloud.firestore {
     }
 
     // 6. Derived Data & Notification Engine
+    function getModelComments(m) {
+      if (Array.isArray(m.comments) && m.comments.length > 0) {
+        return [...m.comments].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      }
+      if (m.note && String(m.note).trim()) {
+        return [
+          {
+            id: "legacy_note",
+            authorEmail: "Production Note",
+            text: String(m.note).trim(),
+            createdAt: m.createdAt || Date.now(),
+            legacy: true
+          }
+        ];
+      }
+      return [];
+    }
+
     function getModelExportStats(modelId) {
+      const m = state.models.find((item) => item.id === modelId);
+      const totalPcs = Number(m?.pcs || 0);
+      const sampleTarget = Number(m?.samplePcs || 0);
+
       const list = state.exports.filter((e) => e.modelId === modelId);
-      const exported = list.filter((e) => e.status === "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
-      const planned = list.filter((e) => e.status !== "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
-      return { exported, planned, totalScheduled: exported + planned };
+      const prodList = list.filter((e) => (e.type || "production") === "production");
+      const sampleList = list.filter((e) => e.type === "sample");
+
+      const exported = prodList.filter((e) => e.status === "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const planned = prodList.filter((e) => e.status !== "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const remaining = Math.max(0, totalPcs - exported);
+      const unscheduled = Math.max(0, totalPcs - (exported + planned));
+
+      const sampleSent = sampleList.filter((e) => e.status === "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const samplePlanned = sampleList.filter((e) => e.status !== "exported").reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const sampleRemaining = Math.max(0, sampleTarget - sampleSent);
+      const sampleUnscheduled = Math.max(0, sampleTarget - (sampleSent + samplePlanned));
+
+      return {
+        exported,
+        planned,
+        remaining,
+        unscheduled,
+        totalScheduled: exported + planned,
+        sampleTarget,
+        sampleSent,
+        samplePlanned,
+        sampleRemaining,
+        sampleUnscheduled
+      };
     }
 
     function getFilteredModels() {
       const q = state.search.trim().toLowerCase();
       const filtered = state.models.filter((m) => {
-        if (state.statusFilter !== "all" && m.status !== state.statusFilter) return false;
+        if (state.statusFilter === "remaining") {
+          const exp = getModelExportStats(m.id);
+          if (exp.remaining <= 0) return false;
+        } else if (state.statusFilter !== "all" && m.status !== state.statusFilter) {
+          return false;
+        }
+        const modelTags = Array.isArray(m.tags) ? m.tags : [];
+        if (state.tagFilter !== "all") {
+          const hasTag = modelTags.some((t) => String(t.label || "").toLowerCase() === state.tagFilter.toLowerCase());
+          if (!hasTag) return false;
+        }
         if (!q) return true;
+        const commentsText = getModelComments(m)
+          .map((c) => `${c.authorEmail} ${c.text}`)
+          .join(" ")
+          .toLowerCase();
+        const tagsText = modelTags.map((t) => t.label || "").join(" ").toLowerCase();
+
         return (
           (m.reference || "").toLowerCase().includes(q) ||
           (m.pedido || "").toLowerCase().includes(q) ||
           (m.corte || "").toLowerCase().includes(q) ||
           (m.chain || "").toLowerCase().includes(q) ||
           (m.company || "").toLowerCase().includes(q) ||
-          (m.note || "").toLowerCase().includes(q)
+          (m.note || "").toLowerCase().includes(q) ||
+          tagsText.includes(q) ||
+          commentsText.includes(q)
         );
       });
 
@@ -2859,12 +4074,13 @@ service cloud.firestore {
         if (ex.status === "exported") return;
         const model = state.models.find((m) => m.id === ex.modelId);
         const ref = model ? model.reference : "Unknown Model";
+        const typeTag = ex.type === "sample" ? " [Sample]" : "";
 
         if (ex.date < today) {
           alerts.push({
             id: `overdue_${ex.id}_${ex.date}`,
             level: "OVERDUE",
-            title: `${ref} — Export Overdue`,
+            title: `${ref}${typeTag} — Export Overdue`,
             desc: `${fmtNum(ex.pcs)} pcs were scheduled for ${fmtPrettyDate(ex.date)}.`,
             tab: "exports"
           });
@@ -2872,7 +4088,7 @@ service cloud.firestore {
           alerts.push({
             id: `today_${ex.id}_${ex.date}`,
             level: "TODAY",
-            title: `${ref} — Export Scheduled Today`,
+            title: `${ref}${typeTag} — Export Scheduled Today`,
             desc: `${fmtNum(ex.pcs)} pcs ready for dispatch${ex.note ? ` (${ex.note})` : ""}.`,
             tab: "exports"
           });
@@ -2880,7 +4096,7 @@ service cloud.firestore {
           alerts.push({
             id: `tomorrow_${ex.id}_${ex.date}`,
             level: "TOMORROW",
-            title: `${ref} — Export Tomorrow`,
+            title: `${ref}${typeTag} — Export Tomorrow`,
             desc: `${fmtNum(ex.pcs)} pcs scheduled for ${fmtPrettyDate(ex.date)}.`,
             tab: "exports"
           });
@@ -2922,10 +4138,30 @@ service cloud.firestore {
 
     // 7. Render Functions
     function renderAll() {
+      updateRoleUI();
+      renderTagFilterOptions();
       renderModels();
       renderExports();
       renderCalendar();
+      renderTejidos();
       renderNotifications();
+    }
+
+    function renderTagFilterOptions() {
+      const sel = document.getElementById("tag-filter-select");
+      if (!sel) return;
+      const allTagLabels = Array.from(
+        new Set(
+          state.models.flatMap((m) => (Array.isArray(m.tags) ? m.tags.map((t) => String(t.label || "").trim()) : []))
+        )
+      ).filter(Boolean);
+
+      const prev = state.tagFilter;
+      sel.innerHTML =
+        `<option value="all">All Tags</option>` +
+        allTagLabels
+          .map((lbl) => `<option value="${esc(lbl)}" ${prev === lbl ? "selected" : ""}>Tag: ${esc(lbl)}</option>`)
+          .join("");
     }
 
     function getStatusDisplay(m) {
@@ -2979,9 +4215,34 @@ service cloud.firestore {
       const empty = document.getElementById("models-empty");
       const hint = document.getElementById("custom-order-hint");
       const countEl = document.getElementById("count-models");
+      const admin = isAdmin();
+      const showPrix = canSeePrice();
 
-      if (hint) hint.classList.toggle("visible", state.sortBy === "custom");
+      if (hint) hint.classList.toggle("visible", admin && state.sortBy === "custom");
       if (countEl) countEl.textContent = state.models.length;
+
+      // Update Daily Production Pulse Strip
+      const inHouseCount = state.models.filter((m) => m.status === "in_house").length;
+      const externalCount = state.models.filter((m) => m.status === "external").length;
+      const totalProdPcs = state.models.reduce((s, m) => s + Number(m.pcs || 0), 0);
+      const totalExportedPcs = state.models.reduce((s, m) => s + getModelExportStats(m.id).exported, 0);
+      const totalRestePcs = state.models.reduce((s, m) => s + getModelExportStats(m.id).remaining, 0);
+      const overallPct = totalProdPcs > 0 ? Math.round((totalExportedPcs / totalProdPcs) * 100) : 0;
+
+      const kpiModels = document.getElementById("mdl-kpi-total-models");
+      const kpiModelsSub = document.getElementById("mdl-kpi-models-sub");
+      const kpiTotalPcs = document.getElementById("mdl-kpi-total-pcs");
+      const kpiExported = document.getElementById("mdl-kpi-exported-pcs");
+      const kpiExportedSub = document.getElementById("mdl-kpi-exported-sub");
+      const kpiReste = document.getElementById("mdl-kpi-reste-pcs");
+
+      if (kpiModels) kpiModels.textContent = fmtNum(state.models.length);
+      if (kpiModelsSub) kpiModelsSub.textContent = `${inHouseCount} in-house • ${externalCount} external`;
+      if (kpiTotalPcs) kpiTotalPcs.textContent = fmtNum(totalProdPcs);
+      if (kpiExported) kpiExported.textContent = fmtNum(totalExportedPcs);
+      if (kpiExportedSub) kpiExportedSub.textContent = `${overallPct}% of order volume shipped`;
+      if (kpiReste) kpiReste.textContent = fmtNum(totalRestePcs);
+
       if (!grid) return;
 
       const models = getFilteredModels();
@@ -2993,17 +4254,24 @@ service cloud.firestore {
       }
 
       if (empty) empty.classList.add("hidden");
-      const isCustom = state.sortBy === "custom";
+      const isCustom = admin && state.sortBy === "custom";
 
       grid.innerHTML = models
         .map((m, idx) => {
           const st = getStatusDisplay(m);
           const exp = getModelExportStats(m.id);
           const pct = m.pcs > 0 ? Math.min(100, Math.round((exp.exported / m.pcs) * 100)) : 0;
+          const samplePct =
+            exp.sampleTarget > 0 ? Math.min(100, Math.round((exp.sampleSent / exp.sampleTarget) * 100)) : 0;
           const imgSrc = m.image || createGarmentPlaceholder(m.reference, "jacket");
+          const comments = getModelComments(m);
+          const latestComment = comments.length > 0 ? comments[comments.length - 1] : null;
+          const tags = Array.isArray(m.tags) ? m.tags : [];
+          const hasPrix = showPrix && m.prix !== undefined && m.prix !== null && m.prix !== "" && !Number.isNaN(Number(m.prix));
+          const hasSampleTracking = exp.sampleTarget > 0 || exp.sampleSent > 0 || exp.samplePlanned > 0;
 
           return `
-            <article class="model-card" data-model-id="${esc(m.id)}">
+            <article class="model-card status-${esc(m.status || "pending")}" data-model-id="${esc(m.id)}">
               <div class="model-media" data-action="view-image" data-id="${esc(m.id)}">
                 <img src="${esc(imgSrc)}" alt="${esc(m.reference)}" loading="lazy" />
                 <div class="media-overlay-top">
@@ -3013,6 +4281,17 @@ service cloud.firestore {
                   </span>
                   <span class="pcs-pill mono tabular">${fmtNum(m.pcs)} pcs</span>
                 </div>
+                ${
+                  hasPrix
+                    ? `
+                  <div class="media-overlay-bottom">
+                    <span class="prix-pill mono tabular" title="Confidential Unit Price">
+                      Prix: ${Number(m.prix).toFixed(2)} ${esc(m.prixCurrency || "€")}
+                    </span>
+                  </div>
+                `
+                    : ""
+                }
                 ${
                   isCustom
                     ? `
@@ -3035,29 +4314,58 @@ service cloud.firestore {
                     <div class="model-ref mono">${esc(m.reference)}</div>
                     <div class="model-date">Added ${fmtPrettyDate(isoDate(new Date(m.createdAt || Date.now())))}</div>
                   </div>
-                  <div class="card-actions">
-                    <button type="button" class="btn btn-icon-sm" data-action="quick-export" data-id="${esc(m.id)}" title="Schedule Export">
-                      <svg class="icon icon-sm" viewBox="0 0 24 24">
-                        <rect x="1" y="3" width="15" height="13"></rect>
-                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                      </svg>
-                    </button>
-                    <button type="button" class="btn btn-icon-sm" data-action="edit-model" data-id="${esc(m.id)}" title="Edit Model">
-                      <svg class="icon icon-sm" viewBox="0 0 24 24">
-                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                      </svg>
-                    </button>
-                    <button type="button" class="btn btn-icon-sm" data-action="delete-model" data-id="${esc(m.id)}" title="Delete Model">
-                      <svg class="icon icon-sm" viewBox="0 0 24 24">
-                        <polyline points="3 6 5 6 21 6"></polyline>
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                      </svg>
-                    </button>
-                  </div>
+                  ${
+                    admin
+                      ? `
+                    <div class="card-actions">
+                      <button type="button" class="btn btn-icon-sm" data-action="manage-samples" data-id="${esc(m.id)}" title="Samples (Échantillons)">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24">
+                          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn btn-icon-sm" data-action="quick-tags" data-id="${esc(m.id)}" title="Manage Color Tags">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24">
+                          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                          <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn btn-icon-sm" data-action="quick-export" data-id="${esc(m.id)}" title="Schedule Export">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24">
+                          <rect x="1" y="3" width="15" height="13"></rect>
+                          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn btn-icon-sm" data-action="edit-model" data-id="${esc(m.id)}" title="Edit Model">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24">
+                          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn btn-icon-sm" data-action="delete-model" data-id="${esc(m.id)}" title="Delete Model">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  `
+                      : ""
+                  }
                 </div>
+
+                ${
+                  tags.length > 0
+                    ? `
+                  <div class="model-tags-row">
+                    ${tags.map((t) => renderTagChipHTML(t)).join("")}
+                  </div>
+                `
+                    : ""
+                }
 
                 <div class="meta-pair">
                   <div class="meta-box">
@@ -3072,30 +4380,77 @@ service cloud.firestore {
 
                 <div>
                   <label class="assign-label">Production Assignment / Chain</label>
-                  <select class="select-control assign-select" data-action="inline-assign" data-id="${esc(m.id)}">
-                    ${buildInlineAssignOptions(m)}
-                  </select>
+                  ${
+                    admin
+                      ? `
+                    <select class="select-control assign-select" data-action="inline-assign" data-id="${esc(m.id)}">
+                      ${buildInlineAssignOptions(m)}
+                    </select>
+                  `
+                      : `
+                    <div class="assign-readonly">
+                      <span class="status-dot ${st.dot}"></span>
+                      <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(st.label)}</span>
+                    </div>
+                  `
+                  }
                 </div>
 
                 <div class="progress-block">
                   <div class="progress-top">
                     <span>Exported: <strong class="tabular" style="color: var(--text-primary);">${fmtNum(exp.exported)}</strong> / ${fmtNum(m.pcs)}</span>
-                    <span class="mono tabular">${pct}%</span>
+                    <span class="reste-pill mono tabular ${exp.remaining === 0 ? "done" : ""}">
+                      ${exp.remaining === 0 ? "0 pcs (Soldé)" : `Reste: ${fmtNum(exp.remaining)} pcs`}
+                    </span>
                   </div>
                   <div class="progress-track">
                     <div class="progress-fill ${pct >= 100 ? "complete" : ""}" style="width: ${pct}%;"></div>
                   </div>
+                  ${
+                    exp.planned > 0 && exp.remaining > 0
+                      ? `<div style="font-size: 10.5px; color: var(--text-muted); display: flex; justify-content: space-between;">
+                          <span>Planned: <strong class="tabular" style="color: var(--text-secondary);">${fmtNum(exp.planned)} pcs</strong></span>
+                          <span>Unscheduled: <strong class="tabular" style="color: var(--text-secondary);">${fmtNum(exp.unscheduled)} pcs</strong></span>
+                        </div>`
+                      : ""
+                  }
                 </div>
 
-                <div class="note-box" data-action="edit-note" data-id="${esc(m.id)}" title="Click to add or edit note">
-                  <svg class="icon icon-sm" style="margin-top: 2px; color: var(--text-muted);" viewBox="0 0 24 24">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                  </svg>
-                  <span class="note-text" style="${m.note ? "" : "color: var(--text-muted); font-style: italic;"}">
-                    ${m.note ? esc(m.note) : "Add production note..."}
+                ${
+                  hasSampleTracking
+                    ? `
+                  <div class="sample-box clickable" data-action="manage-samples" data-id="${esc(m.id)}" title="Click to view or send/schedule samples">
+                    <div class="sample-top-row">
+                      <span style="font-weight: 600; color: #93C5FD;">Samples: <span class="tabular" style="color: var(--text-primary);">${fmtNum(exp.sampleSent)} / ${fmtNum(exp.sampleTarget)}</span></span>
+                      <span class="mono tabular" style="font-size: 11px; color: ${exp.sampleRemaining === 0 && exp.sampleTarget > 0 ? "#6EE7B7" : "#FCD34D"};">
+                        ${exp.sampleRemaining === 0 && exp.sampleTarget > 0 ? "100% Sent" : `Reste: ${fmtNum(exp.sampleRemaining)}`}
+                      </span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill sample ${samplePct >= 100 ? "complete" : ""}" style="width: ${samplePct}%;"></div>
+                    </div>
+                    ${
+                      exp.samplePlanned > 0
+                        ? `<div style="font-size: 10.5px; color: var(--text-muted);">Scheduled: <strong class="tabular" style="color: var(--text-secondary);">${fmtNum(exp.samplePlanned)} pcs</strong></div>`
+                        : ""
+                    }
+                  </div>
+                `
+                    : ""
+                }
+
+                <!-- Comments / Notes Preview (Clickable for both Admin and Viewer) -->
+                <div class="note-box" data-action="edit-note" data-id="${esc(m.id)}" title="Click to read or post comments">
+                  <div class="note-meta-row">
+                    <span class="note-author">
+                      ${latestComment ? esc(latestComment.authorEmail) : "No comments yet"}
+                    </span>
+                    <span class="note-count-pill">
+                      ${comments.length > 0 ? `${comments.length} note${comments.length > 1 ? "s" : ""}` : "+ Comment"}
+                    </span>
+                  </div>
+                  <span class="note-text" style="${latestComment ? "" : "color: var(--text-muted); font-style: italic;"}">
+                    ${latestComment ? esc(latestComment.text) : "Click to write a note or comment..."}
                   </span>
                 </div>
               </div>
@@ -3103,6 +4458,57 @@ service cloud.firestore {
           `;
         })
         .join("");
+    }
+
+    function renderNoteCommentsThread(modelId) {
+      const listEl = document.getElementById("note-comments-list");
+      const m = state.models.find((item) => item.id === modelId);
+      if (!listEl || !m) return;
+
+      const comments = getModelComments(m);
+      const currentEmail = (state.user?.email || "").trim().toLowerCase();
+      const admin = isAdmin();
+
+      if (comments.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state" style="padding: 22px 14px;">
+            <div style="font-size: 12.5px; color: var(--text-muted);">No comments on this model yet. Write the first note below.</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = comments
+        .map((c) => {
+          const authorLower = String(c.authorEmail || "").trim().toLowerCase();
+          const isMine = currentEmail && authorLower === currentEmail;
+          const authorIsAdmin = isEmailAdmin(c.authorEmail);
+          const canDelete = !c.legacy && (admin || isMine);
+
+          return `
+            <div class="comment-item">
+              <div class="comment-item-header">
+                <div style="display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap;">
+                  <span class="mono" style="color: var(--text-primary); font-weight: 600;">${esc(c.authorEmail)}</span>
+                  ${authorIsAdmin ? `<span class="role-badge admin" style="font-size: 9px; padding: 1px 5px;">ADMIN</span>` : ""}
+                  ${isMine ? `<span style="color: var(--text-muted); font-size: 10.5px;">(You)</span>` : ""}
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                  <span style="color: var(--text-muted); font-size: 10.5px;">${fmtCommentTime(c.createdAt)}</span>
+                  ${
+                    canDelete
+                      ? `<button type="button" data-action="delete-comment" data-model-id="${esc(m.id)}" data-comment-id="${esc(c.id)}" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:15px;line-height:1;" title="Delete comment">&times;</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+              <div class="comment-item-text">${esc(c.text)}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.scrollTop = listEl.scrollHeight;
     }
 
     function renderExports() {
@@ -3124,10 +4530,22 @@ service cloud.firestore {
       const today = isoDate();
       const urgentItems = plannedItems.filter((e) => e.date <= today);
 
-      const plannedPcs = plannedItems.reduce((s, e) => s + Number(e.pcs || 0), 0);
-      const donePcs = doneItems.reduce((s, e) => s + Number(e.pcs || 0), 0);
-      const totalModelPcs = state.models.reduce((s, m) => s + Number(m.pcs || 0), 0);
-      const unscheduled = Math.max(0, totalModelPcs - (plannedPcs + donePcs));
+      const plannedProdPcs = plannedItems
+        .filter((e) => (e.type || "production") === "production")
+        .reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const plannedSamplePcs = plannedItems
+        .filter((e) => e.type === "sample")
+        .reduce((s, e) => s + Number(e.pcs || 0), 0);
+
+      const doneProdPcs = doneItems
+        .filter((e) => (e.type || "production") === "production")
+        .reduce((s, e) => s + Number(e.pcs || 0), 0);
+      const doneSamplePcs = doneItems
+        .filter((e) => e.type === "sample")
+        .reduce((s, e) => s + Number(e.pcs || 0), 0);
+
+      const totalRemainingProd = state.models.reduce((s, m) => s + getModelExportStats(m.id).remaining, 0);
+      const totalUnscheduledProd = state.models.reduce((s, m) => s + getModelExportStats(m.id).unscheduled, 0);
 
       const kpiPlanned = document.getElementById("exp-kpi-planned");
       const kpiPlannedSub = document.getElementById("exp-kpi-planned-sub");
@@ -3136,16 +4554,32 @@ service cloud.firestore {
       const kpiUrgent = document.getElementById("exp-kpi-urgent");
       const kpiUnsched = document.getElementById("exp-kpi-unscheduled");
 
-      if (kpiPlanned) kpiPlanned.textContent = fmtNum(plannedPcs);
-      if (kpiPlannedSub) kpiPlannedSub.textContent = `${plannedItems.length} shipments scheduled`;
-      if (kpiDone) kpiDone.textContent = fmtNum(donePcs);
-      if (kpiDoneSub) kpiDoneSub.textContent = `${doneItems.length} shipments completed`;
+      if (kpiPlanned) kpiPlanned.textContent = fmtNum(plannedProdPcs);
+      if (kpiPlannedSub) {
+        kpiPlannedSub.textContent =
+          plannedSamplePcs > 0
+            ? `${plannedItems.length} shipments (+${fmtNum(plannedSamplePcs)} samples)`
+            : `${plannedItems.length} shipments scheduled`;
+      }
+      if (kpiDone) kpiDone.textContent = fmtNum(doneProdPcs);
+      if (kpiDoneSub) {
+        kpiDoneSub.textContent =
+          doneSamplePcs > 0
+            ? `${doneItems.length} shipments (+${fmtNum(doneSamplePcs)} samples)`
+            : `${doneItems.length} shipments completed`;
+      }
       if (kpiUrgent) kpiUrgent.textContent = urgentItems.length;
-      if (kpiUnsched) kpiUnsched.textContent = fmtNum(unscheduled);
+      if (kpiUnsched) kpiUnsched.textContent = fmtNum(totalRemainingProd);
+      const kpiUnschedSub = kpiUnsched?.nextElementSibling;
+      if (kpiUnschedSub) {
+        kpiUnschedSub.textContent = `${fmtNum(totalUnscheduledProd)} pcs unscheduled`;
+      }
 
       const items = state.exports
         .filter((e) => {
           if (state.exportModelFilter !== "all" && e.modelId !== state.exportModelFilter) return false;
+          const itemType = e.type || "production";
+          if (state.exportTypeFilter !== "all" && itemType !== state.exportTypeFilter) return false;
           if (state.exportFilter === "planned") return e.status !== "exported";
           if (state.exportFilter === "exported") return e.status === "exported";
           if (state.exportFilter === "urgent") return e.status !== "exported" && e.date <= today;
@@ -3176,11 +4610,15 @@ service cloud.firestore {
       const isDone = ex.status === "exported";
       const isOverdue = !isDone && ex.date < today;
       const isToday = !isDone && ex.date === today;
+      const isSample = ex.type === "sample";
+      const admin = isAdmin();
 
       let badgeHtml = `<span class="tag-pill">Planned</span>`;
       if (isDone) badgeHtml = `<span class="tag-pill done">Exported</span>`;
       else if (isOverdue) badgeHtml = `<span class="tag-pill overdue">Overdue</span>`;
       else if (isToday) badgeHtml = `<span class="tag-pill urgent">Due Today</span>`;
+
+      const typeBadgeHtml = isSample ? `<span class="tag-pill sample">Sample</span>` : "";
 
       return `
         <div class="export-row">
@@ -3190,6 +4628,7 @@ service cloud.firestore {
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span class="mono" style="font-weight: 600; font-size: 13.5px;">${esc(ref)}</span>
                 <span class="mono" style="font-size: 11.5px; color: var(--text-muted);">${esc(pedido)}</span>
+                ${typeBadgeHtml}
                 ${badgeHtml}
               </div>
               <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">
@@ -3201,23 +4640,29 @@ service cloud.firestore {
 
           <div class="export-row-right">
             <div class="mono tabular" style="font-size: 14px; font-weight: 600;">${fmtNum(ex.pcs)} pcs</div>
-            <div style="display: flex; align-items: center; gap: 6px;">
-              <button type="button" class="btn btn-sm" data-action="toggle-export-status" data-id="${esc(ex.id)}">
-                ${isDone ? "Revert to Planned" : "Mark Exported"}
-              </button>
-              <button type="button" class="btn btn-icon-sm" data-action="edit-export" data-id="${esc(ex.id)}" title="Edit Forecast">
-                <svg class="icon icon-sm" viewBox="0 0 24 24">
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                </svg>
-              </button>
-              <button type="button" class="btn btn-icon-sm" data-action="delete-export" data-id="${esc(ex.id)}" title="Delete Forecast">
-                <svg class="icon icon-sm" viewBox="0 0 24 24">
-                  <polyline points="3 6 5 6 21 6"></polyline>
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                </svg>
-              </button>
-            </div>
+            ${
+              admin
+                ? `
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <button type="button" class="btn btn-sm" data-action="toggle-export-status" data-id="${esc(ex.id)}">
+                  ${isDone ? "Revert to Planned" : "Mark Exported"}
+                </button>
+                <button type="button" class="btn btn-icon-sm" data-action="edit-export" data-id="${esc(ex.id)}" title="Edit Forecast">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                </button>
+                <button type="button" class="btn btn-icon-sm" data-action="delete-export" data-id="${esc(ex.id)}" title="Delete Forecast">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            `
+                : ""
+            }
           </div>
         </div>
       `;
@@ -3259,7 +4704,8 @@ service cloud.firestore {
           .map((ex) => {
             const m = state.models.find((item) => item.id === ex.modelId);
             const ref = m ? m.reference : "Model";
-            return `<div class="cal-event-chip ${ex.status === "exported" ? "exported" : ""}">${esc(ref)} &bull; ${fmtNum(ex.pcs)}</div>`;
+            const prefix = ex.type === "sample" ? "[S] " : "";
+            return `<div class="cal-event-chip ${ex.status === "exported" ? "exported" : ""}">${prefix}${esc(ref)} &bull; ${fmtNum(ex.pcs)}</div>`;
           })
           .join("");
 
@@ -3309,6 +4755,294 @@ service cloud.firestore {
             ? dayExports.map((ex) => buildExportRowHTML(ex)).join("")
             : `<div style="font-size: 12.5px; color: var(--text-muted); padding: 8px 0;">No exports scheduled on this date yet.</div>`;
       }
+    }
+
+    // 7B. Tejidos, Vlieseline & Forro Consumption Calculator
+    function renderTejidos() {
+      const selectEl = document.getElementById("tejido-model-select");
+      const metaEl = document.getElementById("tejido-model-meta");
+      const gridEl = document.getElementById("tejidos-materials-grid");
+      const emptyEl = document.getElementById("tejidos-empty");
+      if (!selectEl || !gridEl) return;
+
+      if (state.models.length === 0) {
+        selectEl.innerHTML = `<option value="">No models available</option>`;
+        if (metaEl) metaEl.textContent = "";
+        gridEl.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      if (!state.selectedTejidoModelId || !state.models.some((m) => m.id === state.selectedTejidoModelId)) {
+        state.selectedTejidoModelId = state.models[0].id;
+      }
+
+      selectEl.innerHTML = state.models
+        .map(
+          (m) =>
+            `<option value="${esc(m.id)}" ${m.id === state.selectedTejidoModelId ? "selected" : ""}>${esc(m.reference)} — ${fmtNum(m.pcs)} pcs</option>`
+        )
+        .join("");
+
+      const model = state.models.find((m) => m.id === state.selectedTejidoModelId);
+      if (!model) return;
+
+      const targetPcs = Number(model.pcs || 0);
+      if (metaEl) {
+        metaEl.textContent = `Pedido: ${model.pedido || "—"} • Corte: ${model.corte || "—"} • Target: ${fmtNum(targetPcs)} pcs`;
+      }
+
+      const materials = Array.isArray(model.materials) ? model.materials : [];
+      const admin = isAdmin();
+
+      const kpiVerdict = document.getElementById("tej-kpi-verdict");
+      const kpiVerdictSub = document.getElementById("tej-kpi-verdict-sub");
+      const kpiVerdictIcon = document.getElementById("tej-kpi-verdict-icon");
+      const kpiPcsNow = document.getElementById("tej-kpi-pcs-now");
+      const kpiPcsNowSub = document.getElementById("tej-kpi-pcs-now-sub");
+      const kpiPcsTotal = document.getElementById("tej-kpi-pcs-total");
+      const kpiPcsTotalSub = document.getElementById("tej-kpi-pcs-total-sub");
+      const kpiMissing = document.getElementById("tej-kpi-missing");
+      const kpiMissingSub = document.getElementById("tej-kpi-missing-sub");
+
+      if (materials.length === 0) {
+        if (kpiVerdict) {
+          kpiVerdict.textContent = "Not Configured";
+          kpiVerdict.style.color = "var(--text-secondary)";
+        }
+        if (kpiVerdictSub) kpiVerdictSub.textContent = "Add Tejido, Vlieseline, or Forro";
+        if (kpiPcsNow) kpiPcsNow.textContent = "—";
+        if (kpiPcsNowSub) kpiPcsNowSub.textContent = "No consumption entered";
+        if (kpiPcsTotal) kpiPcsTotal.textContent = "—";
+        if (kpiPcsTotalSub) kpiPcsTotalSub.textContent = "No consumption entered";
+        if (kpiMissing) kpiMissing.textContent = "—";
+        if (kpiMissingSub) kpiMissingSub.textContent = "No materials added";
+
+        gridEl.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add("hidden");
+
+      // Compute detailed per-material metrics and overall model bottleneck
+      let minPcsNow = Infinity;
+      let minPcsWithOnWay = Infinity;
+      let totalNetMissingMeters = 0;
+      let anyShortage = false;
+      let anyWaitingOnWay = false;
+
+      const computed = materials.map((mat) => {
+        const consum = Number(mat.consum || 0);
+        const stock = Number(mat.stockMeters || 0);
+        const onWay = Number(mat.onTheWayMeters || 0);
+        const needed = targetPcs * consum;
+        const totalAvail = stock + onWay;
+
+        const missingFromStockNow = Math.max(0, needed - stock);
+        const netMissingAfterOnWay = Math.max(0, needed - totalAvail);
+        const surplusAfterOnWay = Math.max(0, totalAvail - needed);
+
+        const pcsFromStock = consum > 0 ? Math.floor(stock / consum) : 0;
+        const pcsWithOnWay = consum > 0 ? Math.floor(totalAvail / consum) : 0;
+
+        if (pcsFromStock < minPcsNow) minPcsNow = pcsFromStock;
+        if (pcsWithOnWay < minPcsWithOnWay) minPcsWithOnWay = pcsWithOnWay;
+        totalNetMissingMeters += netMissingAfterOnWay;
+
+        let status = "enough";
+        if (stock >= needed) {
+          status = "enough";
+        } else if (totalAvail >= needed) {
+          status = "on_the_way";
+          anyWaitingOnWay = true;
+        } else {
+          status = "shortage";
+          anyShortage = true;
+        }
+
+        return {
+          ...mat,
+          consum,
+          stock,
+          onWay,
+          needed,
+          totalAvail,
+          missingFromStockNow,
+          netMissingAfterOnWay,
+          surplusAfterOnWay,
+          pcsFromStock,
+          pcsWithOnWay,
+          status
+        };
+      });
+
+      const bottleneckNow = minPcsNow === Infinity ? 0 : minPcsNow;
+      const bottleneckTotal = minPcsWithOnWay === Infinity ? 0 : minPcsWithOnWay;
+
+      if (kpiVerdict && kpiVerdictSub && kpiVerdictIcon) {
+        if (!anyShortage && !anyWaitingOnWay) {
+          kpiVerdict.textContent = "YES — 100% Ready";
+          kpiVerdict.style.color = "var(--accent-emerald)";
+          kpiVerdictSub.textContent = `Company stock covers all ${fmtNum(targetPcs)} pcs`;
+          kpiVerdictIcon.style.color = "var(--accent-emerald)";
+        } else if (!anyShortage && anyWaitingOnWay) {
+          kpiVerdict.textContent = "OK With On-The-Way";
+          kpiVerdict.style.color = "var(--accent-amber)";
+          kpiVerdictSub.textContent = `Stock covers ${fmtNum(bottleneckNow)} pcs; rest en route`;
+          kpiVerdictIcon.style.color = "var(--accent-amber)";
+        } else {
+          kpiVerdict.textContent = "NO — Shortage";
+          kpiVerdict.style.color = "var(--accent-red)";
+          kpiVerdictSub.textContent = `${fmtMeters(totalNetMissingMeters)} m still needed overall`;
+          kpiVerdictIcon.style.color = "var(--accent-red)";
+        }
+      }
+
+      if (kpiPcsNow) kpiPcsNow.textContent = `${fmtNum(bottleneckNow)} pcs`;
+      if (kpiPcsNowSub) {
+        kpiPcsNowSub.textContent =
+          bottleneckNow >= targetPcs
+            ? `Covers 100% of ${fmtNum(targetPcs)} pcs`
+            : `${fmtNum(Math.max(0, targetPcs - bottleneckNow))} pcs short from current stock`;
+      }
+
+      if (kpiPcsTotal) kpiPcsTotal.textContent = `${fmtNum(bottleneckTotal)} pcs`;
+      if (kpiPcsTotalSub) {
+        kpiPcsTotalSub.textContent =
+          bottleneckTotal >= targetPcs
+            ? `Covers 100% once deliveries arrive`
+            : `${fmtNum(Math.max(0, targetPcs - bottleneckTotal))} pcs still uncovered`;
+      }
+
+      if (kpiMissing) kpiMissing.textContent = `${fmtMeters(totalNetMissingMeters)} m`;
+      if (kpiMissingSub) {
+        kpiMissingSub.textContent =
+          totalNetMissingMeters > 0 ? "Additional meters to order" : "No additional order needed";
+      }
+
+      gridEl.innerHTML = computed
+        .map((c) => {
+          const catClass =
+            c.category === "vlieseline"
+              ? "mat-cat-vlieseline"
+              : c.category === "forro"
+              ? "mat-cat-forro"
+              : "mat-cat-tejido";
+          const catLabel =
+            c.category === "vlieseline" ? "Vlieseline" : c.category === "forro" ? "Forro" : "Tejido";
+
+          let statusPill = `<span class="tag-pill done">Enough in Stock</span>`;
+          if (c.status === "on_the_way") {
+            statusPill = `<span class="tag-pill urgent">Covered by On-The-Way</span>`;
+          } else if (c.status === "shortage") {
+            statusPill = `<span class="tag-pill overdue">Missing ${fmtMeters(c.netMissingAfterOnWay)} m</span>`;
+          }
+
+          const pctStock = c.needed > 0 ? Math.min(100, Math.round((c.stock / c.needed) * 100)) : 100;
+
+          return `
+            <article class="material-card">
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+                <div style="min-width: 0;">
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span class="mat-cat-badge ${catClass}">${catLabel}</span>
+                    ${statusPill}
+                  </div>
+                  <div style="font-size: 14.5px; font-weight: 600; color: var(--text-primary); margin-top: 6px;">
+                    ${esc(c.name)}
+                  </div>
+                  <div class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
+                    Consommation: <strong style="color: var(--text-secondary);">${fmtMeters(c.consum)} m / pc</strong>
+                    ${c.note ? ` &bull; ${esc(c.note)}` : ""}
+                  </div>
+                </div>
+
+                ${
+                  admin
+                    ? `
+                  <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                    <button type="button" class="btn btn-icon-sm" data-action="edit-material" data-id="${esc(c.id)}" title="Edit Material">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="btn btn-icon-sm" data-action="delete-material" data-id="${esc(c.id)}" title="Remove Material">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                `
+                    : ""
+                }
+              </div>
+
+              <!-- 6 Key Metrics Grid -->
+              <div class="mat-metrics-grid">
+                <div class="mat-stat-box">
+                  <div class="mat-stat-label">Needed (${fmtNum(targetPcs)} pcs)</div>
+                  <div class="mat-stat-val mono tabular">${fmtMeters(c.needed)} m</div>
+                  <div class="mat-stat-sub">${fmtNum(targetPcs)} &times; ${fmtMeters(c.consum)} m</div>
+                </div>
+
+                <div class="mat-stat-box">
+                  <div class="mat-stat-label">In Company (Stock)</div>
+                  <div class="mat-stat-val mono tabular" style="color: ${c.stock >= c.needed ? "var(--accent-emerald)" : "var(--text-primary)"};">
+                    ${fmtMeters(c.stock)} m
+                  </div>
+                  <div class="mat-stat-sub">Makes <strong style="color: var(--text-primary);">${fmtNum(c.pcsFromStock)} pcs</strong></div>
+                </div>
+
+                <div class="mat-stat-box">
+                  <div class="mat-stat-label">On The Way</div>
+                  <div class="mat-stat-val mono tabular" style="color: ${c.onWay > 0 ? "#93C5FD" : "var(--text-secondary)"};">
+                    ${fmtMeters(c.onWay)} m
+                  </div>
+                  <div class="mat-stat-sub">Total: ${fmtMeters(c.totalAvail)} m</div>
+                </div>
+
+                <div class="mat-stat-box">
+                  <div class="mat-stat-label">Missing From Stock Now</div>
+                  <div class="mat-stat-val mono tabular" style="color: ${c.missingFromStockNow > 0 ? "#FBBF24" : "var(--accent-emerald)"};">
+                    ${fmtMeters(c.missingFromStockNow)} m
+                  </div>
+                  <div class="mat-stat-sub">${c.missingFromStockNow > 0 ? "Needed to reach 100%" : "0 m missing"}</div>
+                </div>
+
+                <div class="mat-stat-box">
+                  <div class="mat-stat-label">Still Needed (After Delivery)</div>
+                  <div class="mat-stat-val mono tabular" style="color: ${c.netMissingAfterOnWay > 0 ? "#F87171" : "var(--accent-emerald)"};">
+                    ${c.netMissingAfterOnWay > 0 ? `${fmtMeters(c.netMissingAfterOnWay)} m` : `0 m (+${fmtMeters(c.surplusAfterOnWay)} m)`}
+                  </div>
+                  <div class="mat-stat-sub">${c.netMissingAfterOnWay > 0 ? "Must order" : "Surplus after order"}</div>
+                </div>
+
+                <div class="mat-stat-box">
+                  <div class="mat-stat-label">Total Pcs Possible</div>
+                  <div class="mat-stat-val mono tabular">
+                    ${fmtNum(c.pcsWithOnWay)} pcs
+                  </div>
+                  <div class="mat-stat-sub">Stock + On-the-way</div>
+                </div>
+              </div>
+
+              <!-- Stock Coverage Bar -->
+              <div class="progress-block">
+                <div class="progress-top">
+                  <span>Warehouse Stock Coverage</span>
+                  <span class="mono tabular">${pctStock}%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill ${pctStock >= 100 ? "complete" : ""}" style="width: ${pctStock}%;"></div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
     }
 
     function renderNotifications() {
@@ -3370,12 +5104,20 @@ service cloud.firestore {
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.remove("open");
+      if (id === "modal-note") {
+        state.activeNoteModelId = null;
+      }
+      if (id === "modal-samples") {
+        state.activeSampleModelId = null;
+      }
     }
 
     function closeAllModals() {
       document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
       const drawer = document.getElementById("drawer-notifs");
       if (drawer) drawer.classList.remove("open");
+      state.activeNoteModelId = null;
+      state.activeSampleModelId = null;
     }
 
     function openConfirm(title, message, onConfirm) {
@@ -3396,6 +5138,10 @@ service cloud.firestore {
       document.querySelectorAll("[data-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
       });
+
+      if (tabName === "tejidos") {
+        renderTejidos();
+      }
     }
 
     function syncModelAssignmentFields() {
@@ -3408,14 +5154,62 @@ service cloud.firestore {
       if (companyGroup) companyGroup.classList.toggle("hidden", status !== "external");
     }
 
+    function renderTagSwatches(containerId, selectedColor, dataAttr) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = TAG_COLOR_PRESETS.map(
+        (c) => `
+          <button
+            type="button"
+            class="tag-swatch-btn ${selectedColor === c.id ? "selected" : ""}"
+            style="background-color: ${c.hex};"
+            ${dataAttr}="${c.id}"
+            title="${esc(c.name)}"
+          ></button>
+        `
+      ).join("");
+    }
+
+    function renderModelModalTags() {
+      const listEl = document.getElementById("model-modal-tags-list");
+      if (!listEl) return;
+      if (state.tempModelTags.length === 0) {
+        listEl.innerHTML = `<span style="font-size: 11.5px; color: var(--text-muted);">No tags assigned yet.</span>`;
+        return;
+      }
+      listEl.innerHTML = state.tempModelTags.map((t, idx) => renderTagChipHTML(t, true, idx)).join("");
+    }
+
     function openModelModal(modelId = null) {
+      if (!isAdmin()) {
+        showToast("Admin access required");
+        return;
+      }
       const m = modelId ? state.models.find((item) => item.id === modelId) : null;
       document.getElementById("modal-model-title").textContent = m ? `Edit ${m.reference}` : "New Garment Model";
       document.getElementById("model-id").value = m ? m.id : "";
       document.getElementById("model-ref").value = m ? m.reference : "";
       document.getElementById("model-pcs").value = m ? m.pcs : "";
+      document.getElementById("model-sample-pcs").value = m ? Number(m.samplePcs || 0) : 0;
       document.getElementById("model-pedido").value = m ? m.pedido : "";
       document.getElementById("model-corte").value = m ? m.corte : "";
+
+      // Confidential Prix field visibility
+      const prixGroup = document.getElementById("model-prix-group");
+      if (prixGroup) {
+        prixGroup.classList.toggle("hidden", !canSeePrice());
+      }
+      document.getElementById("model-prix").value =
+        m && m.prix !== undefined && m.prix !== null ? m.prix : "";
+      document.getElementById("model-prix-currency").value = m && m.prixCurrency ? m.prixCurrency : "€";
+
+      // Colored tags setup
+      state.tempModelTags = m && Array.isArray(m.tags) ? m.tags.map((t) => ({ ...t })) : [];
+      state.selectedTagColor = "red";
+      document.getElementById("model-new-tag-input").value = "";
+      renderTagSwatches("model-tag-swatches", state.selectedTagColor, "data-pick-model-color");
+      renderModelModalTags();
+
       document.getElementById("model-status").value = m ? m.status : "in_house";
       document.getElementById("model-chain").value = m && m.chain ? m.chain : "Chaîne 1";
       document.getElementById("model-company").value = m && m.company ? m.company : "";
@@ -3430,12 +5224,53 @@ service cloud.firestore {
       openModal("modal-model");
     }
 
+    function openQuickTagsModal(modelId) {
+      if (!isAdmin()) {
+        showToast("Admin access required");
+        return;
+      }
+      const m = state.models.find((item) => item.id === modelId);
+      if (!m) return;
+      document.getElementById("tags-model-id").value = m.id;
+      document.getElementById("tags-modal-sub").textContent = `${m.reference} • ${m.pedido}`;
+      document.getElementById("quick-tag-input").value = "";
+      state.quickTagColor = "red";
+      renderTagSwatches("quick-tag-swatches", state.quickTagColor, "data-pick-quick-color");
+      renderQuickTagsActiveList(m);
+      openModal("modal-tags");
+    }
+
+    function renderQuickTagsActiveList(m) {
+      const listEl = document.getElementById("quick-tags-active-list");
+      if (!listEl || !m) return;
+      const tags = Array.isArray(m.tags) ? m.tags : [];
+      if (tags.length === 0) {
+        listEl.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No tags on this model yet.</span>`;
+        return;
+      }
+      listEl.innerHTML = tags
+        .map((t, idx) => {
+          const style = getTagStyle(t.color);
+          return `
+            <span class="model-tag-chip" style="background-color: ${style.bg}; border-color: ${style.border}; color: ${style.text};">
+              <span class="status-dot" style="background-color: ${style.hex}; width: 6px; height: 6px;"></span>
+              <span>${esc(t.label)}</span>
+              <button type="button" data-action="remove-quick-tag" data-model-id="${esc(m.id)}" data-idx="${idx}" style="background:none;border:none;color:inherit;cursor:pointer;font-size:13px;line-height:1;padding-left:2px;" title="Remove tag">&times;</button>
+            </span>
+          `;
+        })
+        .join("");
+    }
+
     function openNoteModal(modelId) {
       const m = state.models.find((item) => item.id === modelId);
       if (!m) return;
+      state.activeNoteModelId = m.id;
       document.getElementById("note-model-id").value = m.id;
       document.getElementById("note-modal-sub").textContent = `${m.reference} • ${m.pedido}`;
-      document.getElementById("note-textarea").value = m.note || "";
+      document.getElementById("note-posting-as").textContent = state.user?.email || "Authorized User";
+      document.getElementById("note-textarea").value = "";
+      renderNoteCommentsThread(m.id);
       openModal("modal-note");
     }
 
@@ -3449,6 +5284,10 @@ service cloud.firestore {
     }
 
     function openExportModal(exportId = null, prefillModelId = null, prefillDate = null) {
+      if (!isAdmin()) {
+        showToast("Admin access required");
+        return;
+      }
       if (state.models.length === 0) {
         showToast("Create at least one model before scheduling an export");
         return;
@@ -3464,20 +5303,153 @@ service cloud.firestore {
         .map((m) => `<option value="${esc(m.id)}" ${m.id === targetModelId ? "selected" : ""}>${esc(m.reference)} (${fmtNum(m.pcs)} pcs)</option>`)
         .join("");
 
+      document.getElementById("export-type").value = ex && ex.type ? ex.type : "production";
       document.getElementById("export-date").value = ex ? ex.date : prefillDate || isoDate();
       document.getElementById("export-pcs").value = ex ? ex.pcs : "";
       document.getElementById("export-status").value = ex ? ex.status : "planned";
       document.getElementById("export-note").value = ex && ex.note ? ex.note : "";
 
+      updateExportModalBalancePreview();
       openModal("modal-export");
+    }
+
+    function updateExportModalBalancePreview() {
+      const modelId = document.getElementById("export-model-id")?.value;
+      const type = document.getElementById("export-type")?.value || "production";
+      const textEl = document.getElementById("export-balance-text");
+      if (!modelId || !textEl) return;
+
+      const m = state.models.find((item) => item.id === modelId);
+      const stats = getModelExportStats(modelId);
+      if (!m) return;
+
+      if (type === "sample") {
+        textEl.innerHTML = `Samples Target: <strong class="tabular" style="color:var(--text-primary);">${fmtNum(stats.sampleTarget)}</strong> &bull; Sent: <strong class="tabular" style="color:var(--accent-emerald);">${fmtNum(stats.sampleSent)}</strong> &bull; Reste: <strong class="tabular" style="color:#FCD34D;">${fmtNum(stats.sampleRemaining)} pcs</strong>`;
+      } else {
+        textEl.innerHTML = `Total: <strong class="tabular" style="color:var(--text-primary);">${fmtNum(m.pcs)}</strong> &bull; Exported: <strong class="tabular" style="color:var(--accent-emerald);">${fmtNum(stats.exported)}</strong> &bull; Reste: <strong class="tabular" style="color:#FCD34D;">${fmtNum(stats.remaining)} pcs</strong>`;
+      }
+    }
+
+    function openSamplesModal(modelId) {
+      const m = state.models.find((item) => item.id === modelId);
+      if (!m) return;
+      state.activeSampleModelId = m.id;
+      document.getElementById("samples-model-id").value = m.id;
+      document.getElementById("samples-modal-sub").textContent = `${m.reference} • ${m.pedido}`;
+      document.getElementById("sample-dispatch-date").value = isoDate();
+      document.getElementById("sample-dispatch-status").value = "exported";
+      document.getElementById("sample-dispatch-note").value = "";
+      renderSamplesModalContent(m.id);
+      openModal("modal-samples");
+    }
+
+    function renderSamplesModalContent(modelId) {
+      const m = state.models.find((item) => item.id === modelId);
+      if (!m) return;
+      const stats = getModelExportStats(m.id);
+      const admin = isAdmin();
+
+      const targetInput = document.getElementById("samples-target-input");
+      if (targetInput) targetInput.value = stats.sampleTarget;
+
+      const summaryEl = document.getElementById("samples-summary-stats");
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <span>Target: <strong class="mono tabular" style="color:var(--text-primary);">${fmtNum(stats.sampleTarget)}</strong></span>
+          <span>Sent: <strong class="mono tabular" style="color:var(--accent-emerald);">${fmtNum(stats.sampleSent)}</strong></span>
+          <span>Planned: <strong class="mono tabular" style="color:#93C5FD;">${fmtNum(stats.samplePlanned)}</strong></span>
+          <span>Reste: <strong class="mono tabular" style="color:#FCD34D;">${fmtNum(stats.sampleRemaining)} pcs</strong></span>
+        `;
+      }
+
+      const pcsInput = document.getElementById("sample-dispatch-pcs");
+      if (pcsInput && !pcsInput.value) {
+        pcsInput.value = stats.sampleUnscheduled > 0 ? stats.sampleUnscheduled : stats.sampleRemaining > 0 ? stats.sampleRemaining : "";
+      }
+
+      const listEl = document.getElementById("samples-shipments-list");
+      if (!listEl) return;
+      const sampleShipments = state.exports
+        .filter((e) => e.modelId === m.id && e.type === "sample")
+        .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+      if (sampleShipments.length === 0) {
+        listEl.innerHTML = `<div style="font-size: 12px; color: var(--text-muted); padding: 10px 0;">No sample shipments recorded yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = sampleShipments
+        .map((ex) => {
+          const isSent = ex.status === "exported";
+          return `
+            <div class="export-row" style="padding: 10px 12px; flex-direction: row; align-items: center; justify-content: space-between;">
+              <div style="min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+                  <strong class="mono tabular" style="font-size: 13px;">${fmtNum(ex.pcs)} pcs</strong>
+                  <span class="tag-pill ${isSent ? "done" : "sample"}">${isSent ? "Sent" : "Planned"}</span>
+                  <span style="font-size: 11.5px; color: var(--text-secondary);">${fmtPrettyDate(ex.date)}</span>
+                </div>
+                ${ex.note ? `<div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">${esc(ex.note)}</div>` : ""}
+              </div>
+              ${
+                admin
+                  ? `
+                <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;">
+                  <button type="button" class="btn btn-sm" style="height: 26px; font-size: 11px;" data-action="toggle-export-status" data-id="${esc(ex.id)}">
+                    ${isSent ? "Revert" : "Mark Sent"}
+                  </button>
+                  <button type="button" class="btn btn-icon-sm" data-action="delete-export" data-id="${esc(ex.id)}" title="Delete">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                  </button>
+                </div>
+              `
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openMaterialModal(materialId = null, defaultCategory = "tejido") {
+      if (!isAdmin()) {
+        showToast("Admin access required");
+        return;
+      }
+      const model = state.models.find((m) => m.id === state.selectedTejidoModelId);
+      if (!model) {
+        showToast("Select a model first");
+        return;
+      }
+
+      const materials = Array.isArray(model.materials) ? model.materials : [];
+      const mat = materialId ? materials.find((item) => item.id === materialId) : null;
+
+      document.getElementById("modal-material-title").textContent = mat
+        ? `Edit ${mat.name}`
+        : `Add Material to ${model.reference}`;
+      document.getElementById("material-id").value = mat ? mat.id : "";
+      document.getElementById("material-category").value = mat ? mat.category : defaultCategory;
+      document.getElementById("material-name").value = mat ? mat.name : "";
+      document.getElementById("material-consum").value = mat ? mat.consum : "";
+      document.getElementById("material-stock").value = mat ? mat.stockMeters : "";
+      document.getElementById("material-ontheway").value = mat ? mat.onTheWayMeters || 0 : 0;
+      document.getElementById("material-note").value = mat && mat.note ? mat.note : "";
+
+      openModal("modal-material");
     }
 
     function openSyncModal() {
       document.getElementById("workspace-id-input").value = workspaceId;
+      updateRoleUI();
       openModal("modal-sync");
     }
 
     async function moveModelCustomOrder(modelId, direction) {
+      if (!isAdmin()) return;
       const ordered = getFilteredModels();
       const idx = ordered.findIndex((m) => m.id === modelId);
       const swapIdx = idx + direction;
@@ -3495,7 +5467,24 @@ service cloud.firestore {
     }
 
     // 9. Event Listeners
+    function applyTheme(theme) {
+      const normalized = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", normalized);
+      localStorage.setItem("modelflow_theme", normalized);
+      const sun = document.getElementById("theme-icon-sun");
+      const moon = document.getElementById("theme-icon-moon");
+      if (sun) sun.classList.toggle("hidden", normalized !== "dark");
+      if (moon) moon.classList.toggle("hidden", normalized === "dark");
+    }
+
     function initEventListeners() {
+      applyTheme(localStorage.getItem("modelflow_theme") || "dark");
+
+      document.getElementById("btn-theme-toggle")?.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
       // Login Submit
       const loginForm = document.getElementById("form-login");
       if (loginForm) {
@@ -3544,15 +5533,12 @@ service cloud.firestore {
       }
 
       // Sign Out
-      const btnSignOut = document.getElementById("btn-sign-out");
-      if (btnSignOut) {
-        btnSignOut.addEventListener("click", () => {
-          openConfirm("Sign Out", "Are you sure you want to sign out of ModelFlow on this device?", async () => {
-            await signOut(auth);
-            showToast("Signed out");
-          });
+      document.getElementById("btn-sign-out")?.addEventListener("click", () => {
+        openConfirm("Sign Out", "Are you sure you want to sign out of ModelFlow on this device?", async () => {
+          await signOut(auth);
+          showToast("Signed out");
         });
-      }
+      });
 
       // Navigation Tabs
       document.querySelectorAll("[data-tab]").forEach((btn) => {
@@ -3567,9 +5553,14 @@ service cloud.firestore {
       document.getElementById("btn-sync-modal")?.addEventListener("click", openSyncModal);
       document.getElementById("btn-banner-open-rule")?.addEventListener("click", openSyncModal);
 
-      // Search & Sort
+      // Search, Tag Filter & Sort
       document.getElementById("search-input")?.addEventListener("input", (e) => {
         state.search = e.target.value;
+        renderModels();
+      });
+
+      document.getElementById("tag-filter-select")?.addEventListener("change", (e) => {
+        state.tagFilter = e.target.value;
         renderModels();
       });
 
@@ -3593,9 +5584,32 @@ service cloud.firestore {
         renderExports();
       });
 
+      document.getElementById("export-type-filter")?.addEventListener("change", (e) => {
+        state.exportTypeFilter = e.target.value;
+        renderExports();
+      });
+
       document.getElementById("export-filter-select")?.addEventListener("change", (e) => {
         state.exportFilter = e.target.value;
         renderExports();
+      });
+
+      document.getElementById("export-model-id")?.addEventListener("change", updateExportModalBalancePreview);
+      document.getElementById("export-type")?.addEventListener("change", updateExportModalBalancePreview);
+
+      document.getElementById("btn-export-fill-remaining")?.addEventListener("click", () => {
+        const modelId = document.getElementById("export-model-id")?.value;
+        const type = document.getElementById("export-type")?.value || "production";
+        if (!modelId) return;
+        const stats = getModelExportStats(modelId);
+        const rem = type === "sample" ? stats.sampleUnscheduled || stats.sampleRemaining : stats.unscheduled || stats.remaining;
+        document.getElementById("export-pcs").value = rem > 0 ? rem : "";
+      });
+
+      // Tejidos Model Selector
+      document.getElementById("tejido-model-select")?.addEventListener("change", (e) => {
+        state.selectedTejidoModelId = e.target.value;
+        renderTejidos();
       });
 
       // Calendar Navigation
@@ -3626,6 +5640,61 @@ service cloud.firestore {
         renderCalendar();
       });
 
+      // Model Modal Tag Builder
+      document.getElementById("model-tag-swatches")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-model-color]");
+        if (!btn) return;
+        state.selectedTagColor = btn.getAttribute("data-pick-model-color");
+        renderTagSwatches("model-tag-swatches", state.selectedTagColor, "data-pick-model-color");
+      });
+
+      document.getElementById("btn-model-add-tag")?.addEventListener("click", () => {
+        const input = document.getElementById("model-new-tag-input");
+        const label = (input?.value || "").trim().toUpperCase();
+        if (!label) return;
+        state.tempModelTags.push({ label, color: state.selectedTagColor });
+        input.value = "";
+        renderModelModalTags();
+      });
+
+      document.getElementById("model-modal-tags-list")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-tag-idx]");
+        if (!btn) return;
+        const idx = Number(btn.getAttribute("data-remove-tag-idx"));
+        state.tempModelTags.splice(idx, 1);
+        renderModelModalTags();
+      });
+
+      // Quick Tags Modal
+      document.getElementById("quick-tag-swatches")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-quick-color]");
+        if (!btn) return;
+        state.quickTagColor = btn.getAttribute("data-pick-quick-color");
+        renderTagSwatches("quick-tag-swatches", state.quickTagColor, "data-pick-quick-color");
+      });
+
+      document.getElementById("form-quick-tag")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        const modelId = document.getElementById("tags-model-id").value;
+        const input = document.getElementById("quick-tag-input");
+        const label = (input?.value || "").trim().toUpperCase();
+        if (!label) return;
+
+        const m = state.models.find((item) => item.id === modelId);
+        if (!m) return;
+        const nextTags = [...(Array.isArray(m.tags) ? m.tags : []), { label, color: state.quickTagColor }];
+
+        try {
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), { tags: nextTags });
+          input.value = "";
+          renderQuickTagsActiveList({ ...m, tags: nextTags });
+          showToast("Tag added");
+        } catch (err) {
+          showToast("Error adding tag: " + err.message);
+        }
+      });
+
       // Model Form & Image Compression
       document.getElementById("model-status")?.addEventListener("change", syncModelAssignmentFields);
 
@@ -3643,9 +5712,13 @@ service cloud.firestore {
 
       document.getElementById("form-model")?.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!isAdmin()) return;
+
         const existingId = document.getElementById("model-id").value;
+        const existingModel = existingId ? state.models.find((item) => item.id === existingId) : null;
         const reference = document.getElementById("model-ref").value.trim();
         const pcs = Number(document.getElementById("model-pcs").value || 0);
+        const samplePcs = Number(document.getElementById("model-sample-pcs").value || 0);
         const pedido = document.getElementById("model-pedido").value.trim();
         const corte = document.getElementById("model-corte").value.trim();
         const status = document.getElementById("model-status").value;
@@ -3653,11 +5726,23 @@ service cloud.firestore {
         const company = document.getElementById("model-company").value.trim();
         const note = document.getElementById("model-note").value.trim();
 
+        const rawPrix = document.getElementById("model-prix").value.trim();
+        const prixCurrency = document.getElementById("model-prix-currency").value || "€";
+        const prixVal = canSeePrice()
+          ? rawPrix === ""
+            ? null
+            : Number(rawPrix)
+          : existingModel?.prix ?? null;
+
         const payload = {
           reference,
           pcs,
+          samplePcs,
           pedido,
           corte,
+          prix: prixVal,
+          prixCurrency,
+          tags: state.tempModelTags,
           status,
           chain: status === "in_house" ? chain : "",
           company: status === "external" ? company : "",
@@ -3671,8 +5756,20 @@ service cloud.firestore {
             showToast("Model updated");
           } else {
             const newId = uid("mdl");
+            const initialComments = note
+              ? [
+                  {
+                    id: uid("cmt"),
+                    authorEmail: state.user?.email || "Admin",
+                    text: note,
+                    createdAt: Date.now()
+                  }
+                ]
+              : [];
             await setDoc(doc(db, "workspaces", workspaceId, "models", newId), {
               ...payload,
+              materials: [],
+              comments: initialComments,
               customOrder: state.models.length,
               createdAt: Date.now()
             });
@@ -3684,26 +5781,54 @@ service cloud.firestore {
         }
       });
 
-      // Quick Note Form
+      // Threaded Comment Form (Admin & Viewer)
       document.getElementById("form-note")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const modelId = document.getElementById("note-model-id").value;
-        const note = document.getElementById("note-textarea").value.trim();
+        const text = document.getElementById("note-textarea").value.trim();
+        if (!text) return;
+
+        const m = state.models.find((item) => item.id === modelId);
+        if (!m) return;
+
+        const existingComments = Array.isArray(m.comments) ? [...m.comments] : [];
+        if (existingComments.length === 0 && m.note && String(m.note).trim()) {
+          existingComments.push({
+            id: uid("cmt"),
+            authorEmail: "Production Note",
+            text: String(m.note).trim(),
+            createdAt: m.createdAt || Date.now() - 1000
+          });
+        }
+
+        existingComments.push({
+          id: uid("cmt"),
+          authorEmail: state.user?.email || "Authorized User",
+          text,
+          createdAt: Date.now()
+        });
+
         try {
-          await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), { note });
-          closeModal("modal-note");
-          showToast("Note saved");
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), {
+            comments: existingComments,
+            note: text
+          });
+          document.getElementById("note-textarea").value = "";
+          showToast("Comment posted");
         } catch (err) {
-          showToast("Error saving note: " + err.message);
+          showToast("Error posting comment: " + err.message);
         }
       });
 
-      // Export Forecast Form
+      // Export Forecast Form (Admin)
       document.getElementById("form-export")?.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!isAdmin()) return;
+
         const existingId = document.getElementById("export-id").value;
         const payload = {
           modelId: document.getElementById("export-model-id").value,
+          type: document.getElementById("export-type").value || "production",
           date: document.getElementById("export-date").value,
           pcs: Number(document.getElementById("export-pcs").value || 0),
           status: document.getElementById("export-status").value,
@@ -3721,6 +5846,128 @@ service cloud.firestore {
           closeModal("modal-export");
         } catch (err) {
           showToast("Error saving export: " + err.message);
+        }
+      });
+
+      // Samples (Échantillons) Target Update & Split Dispatch Form (Admin)
+      document.getElementById("btn-save-samples-target")?.addEventListener("click", async () => {
+        if (!isAdmin()) return;
+        const modelId = document.getElementById("samples-model-id")?.value;
+        const val = Math.max(0, Number(document.getElementById("samples-target-input")?.value || 0));
+        if (!modelId) return;
+        try {
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), { samplePcs: val });
+          renderSamplesModalContent(modelId);
+          showToast(`Samples target updated to ${val} pcs`);
+        } catch (err) {
+          showToast("Error updating samples target: " + err.message);
+        }
+      });
+
+      document.getElementById("btn-sample-fill-all")?.addEventListener("click", () => {
+        const modelId = document.getElementById("samples-model-id")?.value;
+        if (!modelId) return;
+        const stats = getModelExportStats(modelId);
+        const rem = stats.sampleUnscheduled > 0 ? stats.sampleUnscheduled : stats.sampleRemaining;
+        document.getElementById("sample-dispatch-pcs").value = rem > 0 ? rem : "";
+      });
+
+      document.getElementById("form-sample-dispatch")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        const modelId = document.getElementById("samples-model-id").value;
+        const pcs = Number(document.getElementById("sample-dispatch-pcs").value || 0);
+        const date = document.getElementById("sample-dispatch-date").value;
+        const status = document.getElementById("sample-dispatch-status").value;
+        const note = document.getElementById("sample-dispatch-note").value.trim();
+
+        if (!modelId || pcs <= 0 || !date) return;
+
+        try {
+          // Auto-expand samplePcs target if user sends samples before setting target
+          const m = state.models.find((item) => item.id === modelId);
+          const stats = getModelExportStats(modelId);
+          const projectedTotal = stats.sampleSent + stats.samplePlanned + pcs;
+          if (m && Number(m.samplePcs || 0) === 0) {
+            await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), { samplePcs: projectedTotal });
+          }
+
+          await setDoc(doc(db, "workspaces", workspaceId, "exports", uid("exp")), {
+            modelId,
+            type: "sample",
+            date,
+            pcs,
+            status,
+            note: note || (status === "exported" ? "Samples dispatched" : "Samples scheduled")
+          });
+          document.getElementById("sample-dispatch-pcs").value = "";
+          document.getElementById("sample-dispatch-note").value = "";
+          showToast(status === "exported" ? `Sent ${pcs} sample pcs` : `Scheduled ${pcs} sample pcs`);
+        } catch (err) {
+          showToast("Error saving sample shipment: " + err.message);
+        }
+      });
+
+      // Tejido / Vlieseline / Forro Form (Admin)
+      document.getElementById("form-material")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+
+        const model = state.models.find((m) => m.id === state.selectedTejidoModelId);
+        if (!model) return;
+
+        const matId = document.getElementById("material-id").value;
+        const entry = {
+          id: matId || uid("mat"),
+          category: document.getElementById("material-category").value,
+          name: document.getElementById("material-name").value.trim(),
+          consum: Number(document.getElementById("material-consum").value || 0),
+          stockMeters: Number(document.getElementById("material-stock").value || 0),
+          onTheWayMeters: Number(document.getElementById("material-ontheway").value || 0),
+          note: document.getElementById("material-note").value.trim()
+        };
+
+        const currentMaterials = Array.isArray(model.materials) ? [...model.materials] : [];
+        const existingIdx = matId ? currentMaterials.findIndex((item) => item.id === matId) : -1;
+        if (existingIdx >= 0) {
+          currentMaterials[existingIdx] = entry;
+        } else {
+          currentMaterials.push(entry);
+        }
+
+        try {
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", model.id), {
+            materials: currentMaterials
+          });
+          closeModal("modal-material");
+          showToast(existingIdx >= 0 ? "Material updated" : "Material added");
+        } catch (err) {
+          showToast("Error saving material: " + err.message);
+        }
+      });
+
+      // Admin Email Management & Viewer Preview Toggle
+      document.getElementById("btn-toggle-viewer-preview")?.addEventListener("click", () => {
+        state.previewAsViewer = !state.previewAsViewer;
+        renderAll();
+        showToast(state.previewAsViewer ? "Previewing app as Viewer" : "Returned to Admin mode");
+      });
+
+      document.getElementById("btn-add-admin-email")?.addEventListener("click", async () => {
+        if (!isRealAdmin()) return;
+        const input = document.getElementById("new-admin-email-input");
+        const email = (input?.value || "").trim().toLowerCase();
+        if (!email || !email.includes("@")) {
+          showToast("Enter a valid email address");
+          return;
+        }
+        const nextAdmins = Array.from(new Set([...state.adminEmails.map((e) => e.toLowerCase()), email]));
+        try {
+          await setDoc(metaDoc(), { admins: nextAdmins }, { merge: true });
+          input.value = "";
+          showToast(`Added ${email} as Admin`);
+        } catch (err) {
+          showToast("Error updating admins: " + err.message);
         }
       });
 
@@ -3768,7 +6015,11 @@ service cloud.firestore {
 
       document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
         backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) backdrop.classList.remove("open");
+          if (e.target === backdrop) {
+            backdrop.classList.remove("open");
+            if (backdrop.id === "modal-note") state.activeNoteModelId = null;
+            if (backdrop.id === "modal-samples") state.activeSampleModelId = null;
+          }
         });
       });
 
@@ -3783,16 +6034,11 @@ service cloud.firestore {
         if (typeof fn === "function") await fn();
       });
 
-      document.getElementById("btn-dismiss-ad")?.addEventListener("click", () => {
-        sessionStorage.setItem("modelflow_ad_dismissed", "1");
-        document.getElementById("ad-banner-wrap")?.classList.add("hidden");
-      });
-
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeAllModals();
       });
 
-      // Delegated Card, Export & Notification Actions
+      // Delegated Card, Tag, Comment, Material, Export & Notification Actions
       document.addEventListener("click", async (e) => {
         const el = e.target.closest("[data-action]");
         if (!el) return;
@@ -3801,10 +6047,37 @@ service cloud.firestore {
 
         if (action === "view-image") {
           openImageViewer(id);
+        } else if (action === "manage-samples") {
+          openSamplesModal(id);
+        } else if (action === "quick-tags") {
+          openQuickTagsModal(id);
+        } else if (action === "remove-quick-tag") {
+          if (!isAdmin()) return;
+          const modelId = el.getAttribute("data-model-id");
+          const idx = Number(el.getAttribute("data-idx"));
+          const m = state.models.find((item) => item.id === modelId);
+          if (!m) return;
+          const nextTags = [...(Array.isArray(m.tags) ? m.tags : [])];
+          nextTags.splice(idx, 1);
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), { tags: nextTags });
+          renderQuickTagsActiveList({ ...m, tags: nextTags });
+          showToast("Tag removed");
         } else if (action === "edit-model") {
           openModelModal(id);
         } else if (action === "edit-note") {
           openNoteModal(id);
+        } else if (action === "delete-comment") {
+          const modelId = el.getAttribute("data-model-id");
+          const commentId = el.getAttribute("data-comment-id");
+          const m = state.models.find((item) => item.id === modelId);
+          if (!m || !Array.isArray(m.comments)) return;
+          const nextComments = m.comments.filter((c) => c.id !== commentId);
+          const latestText = nextComments.length > 0 ? nextComments[nextComments.length - 1].text : "";
+          await updateDoc(doc(db, "workspaces", workspaceId, "models", modelId), {
+            comments: nextComments,
+            note: latestText
+          });
+          showToast("Comment removed");
         } else if (action === "quick-export") {
           openExportModal(null, id);
         } else if (action === "move-prev") {
@@ -3812,6 +6085,7 @@ service cloud.firestore {
         } else if (action === "move-next") {
           await moveModelCustomOrder(id, 1);
         } else if (action === "delete-model") {
+          if (!isAdmin()) return;
           const m = state.models.find((item) => item.id === id);
           openConfirm(
             "Delete Model",
@@ -3827,6 +6101,7 @@ service cloud.firestore {
             }
           );
         } else if (action === "toggle-export-status") {
+          if (!isAdmin()) return;
           const ex = state.exports.find((item) => item.id === id);
           if (!ex) return;
           const nextStatus = ex.status === "exported" ? "planned" : "exported";
@@ -3835,19 +6110,40 @@ service cloud.firestore {
         } else if (action === "edit-export") {
           openExportModal(id);
         } else if (action === "delete-export") {
+          if (!isAdmin()) return;
           openConfirm("Delete Export Forecast", "Remove this export forecast from the schedule?", async () => {
             await deleteDoc(doc(db, "workspaces", workspaceId, "exports", id));
             showToast("Export forecast deleted");
           });
+        } else if (action === "open-add-material") {
+          const category = el.getAttribute("data-category") || "tejido";
+          openMaterialModal(null, category);
+        } else if (action === "edit-material") {
+          openMaterialModal(id);
+        } else if (action === "delete-material") {
+          if (!isAdmin()) return;
+          const model = state.models.find((m) => m.id === state.selectedTejidoModelId);
+          if (!model) return;
+          openConfirm("Remove Material", "Remove this Tejido / Vlieseline / Forro entry from the model?", async () => {
+            const nextMats = (Array.isArray(model.materials) ? model.materials : []).filter((m) => m.id !== id);
+            await updateDoc(doc(db, "workspaces", workspaceId, "models", model.id), { materials: nextMats });
+            showToast("Material removed");
+          });
+        } else if (action === "remove-admin-email") {
+          if (!isRealAdmin()) return;
+          const email = el.getAttribute("data-email");
+          const nextAdmins = state.adminEmails.filter((em) => String(em).trim().toLowerCase() !== email);
+          await setDoc(metaDoc(), { admins: nextAdmins }, { merge: true });
+          showToast(`Removed ${email} from Admins`);
         } else if (action === "mark-notif-read") {
           markAlertRead(id);
         }
       });
 
-      // Delegated Inline Chain / Company Change
+      // Delegated Inline Chain / Company Change (Admin)
       document.addEventListener("change", async (e) => {
         const el = e.target.closest('[data-action="inline-assign"]');
-        if (!el) return;
+        if (!el || !isAdmin()) return;
         const id = el.getAttribute("data-id");
         const val = el.value;
 
@@ -3891,7 +6187,11 @@ service cloud.firestore {
       });
     }
 
-    initEventListeners();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initEventListeners);
+    } else {
+      initEventListeners();
+    }
   </script>
 </body>
 </html>
